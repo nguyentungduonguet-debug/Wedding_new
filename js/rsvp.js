@@ -3,6 +3,19 @@
   const status = document.getElementById('formStatus');
   if (!form || !status) return;
 
+  const locationSelect = document.getElementById('attendanceLocation');
+  const attendanceRadios = form.querySelectorAll('input[name="attendance"]');
+  const syncLocationRequirement = () => {
+    const attending = form.querySelector('input[name="attendance"]:checked')?.value === 'yes';
+    if (locationSelect) {
+      locationSelect.required = attending;
+      locationSelect.disabled = !attending;
+      if (!attending) locationSelect.value = '';
+    }
+  };
+  attendanceRadios.forEach(radio => radio.addEventListener('change', syncLocationRequirement));
+  syncLocationRequirement();
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -42,6 +55,7 @@
       status.textContent = 'Đã gửi yêu cầu xác nhận. Cảm ơn bạn! Nếu cần kiểm tra, vui lòng liên hệ cô dâu chú rể.';
       status.className = 'form-status is-success';
       form.reset();
+      syncLocationRequirement();
     } catch (error) {
       console.error('RSVP submit failed:', error);
       status.textContent = 'Chưa gửi được yêu cầu. Vui lòng kiểm tra kết nối mạng và thử lại sau.';

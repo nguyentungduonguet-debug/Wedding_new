@@ -2,7 +2,7 @@
  * Deploy as Web App: Execute as Me; access Anyone.
  */
 const SHEET_NAME = 'RSVP';
-const HEADERS = ['Thời gian gửi','Họ và tên','Số điện thoại','Tham dự','Số người','Lời nhắn','Tên người nhận thiệp','Mã khách mời','Nguồn'];
+const HEADERS = ['Thời gian gửi','Họ và tên','Số điện thoại','Tham dự','Địa điểm tham dự','Số người','Lời nhắn','Tên người nhận thiệp','Mã khách mời','Nguồn'];
 
 function doGet() {
   return jsonOutput_({ ok: true, message: 'Wedding RSVP endpoint is running.' });
@@ -19,6 +19,7 @@ function doPost(e) {
     const phone = cleanText_(data.phone, 25);
     const attendance = data.attendance === 'yes' ? 'Có tham dự' :
       data.attendance === 'no' ? 'Không tham dự' : '';
+    const attendanceLocation = data.attendance === 'yes' ? cleanText_(data.attendanceLocation, 30) : '';
     const guestCount = Math.max(1, Math.min(5, Number(data.guestCount) || 1));
     const message = cleanText_(data.message, 600);
     const recipient = cleanText_(data.recipient, 100);
@@ -36,6 +37,11 @@ function doPost(e) {
       let sheet = ss.getSheetByName(SHEET_NAME);
       if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
 
+      if (sheet.getLastRow() > 0 && sheet.getRange(1, 5).getValue() !== 'Địa điểm tham dự') {
+        sheet.insertColumnBefore(5);
+        sheet.getRange(1, 5).setValue('Địa điểm tham dự');
+      }
+
       if (sheet.getLastRow() === 0) {
         sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
         sheet.setFrozenRows(1);
@@ -44,7 +50,7 @@ function doPost(e) {
 
       sheet.appendRow([
         new Date(), safeCell_(guestName), safeCell_(phone), attendance,
-        guestCount, safeCell_(message), safeCell_(recipient),
+        safeCell_(attendanceLocation), guestCount, safeCell_(message), safeCell_(recipient),
         safeCell_(guestToken), 'Wedding website'
       ]);
     } finally {

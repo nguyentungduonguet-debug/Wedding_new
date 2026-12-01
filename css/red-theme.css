@@ -1,0 +1,131 @@
+/* Burgundy and ivory wedding colors, applied after the component styles. */
+:root {
+  --red: #9b2638;
+  --red-dark: #6e1728;
+  --red-light: #b94352;
+  --ivory: #fcf7f3;
+  --beige: #f3e2dc;
+  --ink: #432a2e;
+  --muted: #805b61;
+  --taupe: #b58a50;
+  --line: #e8cec8;
+  /* Existing components use these two accent names. */
+  --olive: var(--red);
+  --olive-dark: var(--red-dark);
+}
+::selection { background: #eed0d4; color: var(--red-dark); }
+.site-header {
+  background: rgba(252, 247, 243, .96);
+  border-bottom-color: rgba(110, 23, 40, .12);
+  box-shadow: 0 5px 28px rgba(110, 23, 40, .04);
+}
+.main-nav a { color: #70464d; }
+.main-nav a:hover, .header-date:hover { color: var(--red); }
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(58, 18, 26, .12), rgba(58, 18, 26, .18) 45%, rgba(58, 18, 26, .46)),
+    linear-gradient(90deg, rgba(58, 18, 26, .15), transparent 50%, rgba(58, 18, 26, .14));
+}
+.hero h1 i, .closing-content h2 em { color: #f0d6b1; }
+.section-shell .section-heading { color: var(--red-dark); }
+.intro-copy, .story-copy p { color: #725158; }
+.invitation {
+  border-color: var(--line);
+  background: linear-gradient(135deg, rgba(246, 224, 219, .65), rgba(255, 252, 245, .85));
+}
+.invitation-recipient { border-bottom-color: #be915c; }
+.invitation .lunar-date { color: #805b61; }
+.date-stamp { border-color: #bd8b88; }
+.gallery-item { background: #f0ded8; box-shadow: 0 9px 25px rgba(110, 23, 40, .07); }
+.wedding-day { background: var(--red-dark); }
+.day-content::before {
+  background: rgba(72, 9, 24, .71);
+  border-color: rgba(239, 204, 165, .38);
+  box-shadow: 0 18px 60px rgba(64, 10, 24, .2);
+}
+.day-content .calendar-button { background: rgba(94, 17, 34, .42); border-color: #ead0ad; }
+.day-content .calendar-button:hover { background: #fff6e9; color: var(--red-dark); }
+.day-content .section-heading em,
+.day-content .event-index,
+.reception-note { color: #f3ddbf; }
+.day-content .event-grid { border-color: rgba(243, 221, 191, .45); }
+.rsvp-form {
+  background: #fffcf9;
+  border-color: #e8c9c6;
+  box-shadow: 0 18px 55px rgba(110, 23, 40, .06);
+}
+.form-row > label, .form-row legend { color: #73434b; }
+.form-row sup { color: var(--red); }
+.form-row input:not([type=radio]), .form-row select, .form-row textarea { border-bottom-color: #d8b8b8; }
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  border-color: var(--red);
+  background: rgba(155, 38, 56, .035);
+}
+.form-row input::placeholder, .form-row textarea::placeholder { color: #856268; }
+.choice-row label { background: #fffaf6; border-color: #e6cbc8; color: #6c444c; }
+.choice-row label:has(input:checked) { border-color: var(--red); background: #f9e9e9; }
+.choice-row input { accent-color: var(--red); }
+.rsvp-form select { background: #fffaf6; border-color: #dcb9b8; color: var(--ink); }
+.rsvp-form select:focus { outline-color: rgba(155, 38, 56, .35); border-color: var(--red); }
+.submit-button { background: var(--red); color: #fff8ed; box-shadow: 0 7px 18px rgba(155, 38, 56, .18); }
+.submit-button:hover { background: var(--red-dark); box-shadow: 0 10px 22px rgba(110, 23, 40, .24); }
+.privacy-note { color: #805b61; }
+.countdown-section { background: linear-gradient(125deg, #8c2134, #6e1728); }
+.countdown-section .eyebrow, .countdown-note { color: #f2dcc1; }
+.closing-shade { background: linear-gradient(180deg, rgba(58, 18, 26, .28), rgba(58, 18, 26, .56)); }
+footer { background: #f4e5e0; color: #805b61; }
+
+/* The outer envelope is red paper, with an ivory letter and gold seal. */
+.envelope-gate {
+  --envelope-ink: #801f31;
+  --envelope-gold: #946739;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(183, 52, 70, .1), transparent 44%),
+    radial-gradient(ellipse at 90% 82%, rgba(194, 143, 82, .13), transparent 42%),
+    #fcf7f3;
+}
+.envelope-eyebrow { color: #963044; }
+.envelope-to { color: #80535c; }
+.envelope-hint { color: #805b61; }
+.envelope-back {
+  border-color: #7e2030;
+  background: linear-gradient(140deg, #681427, #9c283b 70%);
+  box-shadow: 0 25px 50px -18px rgba(110, 23, 40, .35), 0 3px 10px rgba(110, 23, 40, .12);
+}
+.envelope-fold-left { background: linear-gradient(125deg, #9b2638, #78182b); }
+.envelope-fold-right { background: linear-gradient(225deg, #b94352, #912033); }
+.envelope-front { background: linear-gradient(160deg, #a12b3d, #7d182b); }
+.envelope-flap { background: linear-gradient(180deg, #b33749, #8d1d31 90%); }
+.envelope-front-caption { color: #fff1d6; }
+.envelope-letter {
+  color: var(--envelope-ink);
+  background: #fffaf1;
+  border-color: #dfbc8a;
+  box-shadow: 0 4px 15px rgba(110, 23, 40, .12);
+}
+.envelope-letter::before { border-color: #dec195; }
+.envelope-letter-kicker { color: #87502d; }
+.envelope-seal {
+  background: radial-gradient(circle at 32% 27%, #f9e2af, #d2a160 70%);
+  border-color: #c59550;
+  box-shadow: 0 5px 10px rgba(78, 15, 27, .3), inset 0 0 0 1px #ffecc4, inset 0 0 0 5px #d1a368;
+  color: #6e1728;
+}
+.envelope-seal::after { border-color: rgba(255, 242, 211, .75); }
+.envelope-open-label {
+  padding-inline: 20px;
+  border: 1px solid var(--red);
+  border-radius: 5px;
+  background: var(--red);
+  color: #fff8ed;
+  box-shadow: 0 5px 16px rgba(155, 38, 56, .12);
+}
+.envelope-trigger:focus-visible .envelope-open-label { outline-color: var(--red-dark); }
+@media (hover: hover) {
+  .envelope-trigger:hover .envelope-open-label { background: var(--red-dark); color: #fff8ed; border-color: var(--red-dark); }
+}
+@media (max-width: 600px) {
+  .day-content::before { background: rgba(72, 9, 24, .78); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .day-content::before { background: #5c1727; }
+}

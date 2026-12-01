@@ -1,0 +1,140 @@
+/* Invitation flow: cover, invitation, reception, story, album, RSVP, countdown, thanks. */
+.hero-image { background-image: url("../assets/images/hero/cover.jpg"); }
+.story-photo-one { background-image: url("../assets/images/gallery/img%20(1).jpg"); }
+.story-photo-two { background-image: url("../assets/images/gallery/img%20(2).jpg"); }
+.day-image { background-image: url("../assets/images/hero/cover.jpg"); }
+.closing-photo { background-image: url("../assets/images/gallery/img%20(3).jpg"); }
+
+.hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  max-width: 1100px;
+  font-size: clamp(64px, 8.5vw, 120px);
+  line-height: 1.2;
+}
+.hero h1 > span { display: inline-block; }
+.hero h1 i { padding: 0; }
+.hero-date { margin-bottom: 12px; }
+.hero-content .light-link { margin-top: 30px; }
+.main-nav { gap: clamp(16px, 2.3vw, 32px); }
+
+.invitation {
+  position: relative;
+  max-width: 940px;
+  margin: 56px auto;
+  padding: 62px 48px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(238, 232, 222, .42), rgba(255, 253, 249, .65));
+}
+.invitation .section-heading { font-size: clamp(34px, 4.8vw, 52px); }
+.invitation-recipient {
+  width: fit-content;
+  max-width: 100%;
+  margin: 30px auto 16px;
+  padding: 0 24px 12px;
+  border-bottom: 1px solid #b79b81;
+  color: var(--olive-dark);
+  font: italic 400 clamp(26px, 3.8vw, 40px)/1.45 var(--serif);
+  overflow-wrap: anywhere;
+}
+.invitation-copy { margin: 0; font: 400 15px/1.9 var(--serif); }
+.invitation-couple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin: 34px auto 28px;
+  max-width: 760px;
+}
+.couple-label { display: block; font-size: 9px; letter-spacing: .23em; color: var(--muted); margin-bottom: 12px; }
+.invitation-couple strong { display: block; font: 400 clamp(32px, 4.6vw, 52px)/1.5 "Great Vibes", cursive; color: var(--olive-dark); }
+.invitation-ampersand { font: italic 38px var(--serif); color: var(--taupe); }
+.invitation-date { margin: 0; font: 400 15px/1.8 var(--serif); }
+.invitation .lunar-date { color: #81745f; margin-top: 5px; }
+.invitation .intro-copy { max-width: 590px; margin: 24px auto; }
+.invitation-details-link { display: inline-flex; gap: 12px; align-items: center; padding: 10px 0; font-size: 9px; letter-spacing: .14em; color: var(--olive-dark); border-bottom: 1px solid var(--line); }
+
+.day-content { text-align: center; padding-block: 76px; }
+.day-content .section-heading { font-size: clamp(34px, 5vw, 58px); }
+.day-content .section-heading em { color: #eadcc4; }
+.day-date { margin-bottom: 8px; }
+.day-content .lunar-date { margin-bottom: 24px; }
+.single-event-grid .event-place { margin-inline: auto; }
+.reception-note { margin: 24px auto 0; max-width: 520px; font: italic 15px/1.9 var(--serif); color: #eee5d7; }
+.day-content .calendar-button { margin-top: 22px; }
+.story .section-kicker { text-align: center; }
+.story .section-heading, .album .section-heading { font-size: clamp(36px, 5vw, 58px); }
+
+.rsvp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 800px;
+  gap: 28px;
+  padding-block: 80px;
+}
+.rsvp-heading { position: static; padding: 0; text-align: center; }
+.rsvp-heading .section-heading { font-size: clamp(36px, 5vw, 52px); }
+.rsvp-heading .section-subtitle { max-width: 520px; margin: 18px auto 0; }
+.rsvp-form { min-width: 0; border-radius: 10px; }
+.rsvp-form .choice-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rsvp-form .choice-row label { min-width: 0; margin: 0; border-radius: 7px; }
+.rsvp-form .choice-row input { flex-shrink: 0; }
+.rsvp-form .submit-button { border-radius: 6px; }
+.rsvp-form .privacy-note { margin-bottom: 0; }
+
+.countdown-section { background: var(--olive-dark); color: #fff9ec; text-align: center; }
+.countdown-shell { max-width: 800px; margin: auto; padding: 52px 24px; }
+.countdown-section .eyebrow { margin-bottom: 28px; color: #eadcc4; font-size: 11px; line-height: 1.8; }
+.countdown-section .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-width: 580px; margin: auto; }
+.countdown-section .countdown div { min-width: 0; padding: 0 12px; }
+.countdown-section .countdown div + div { border-left: 1px solid rgba(255, 249, 236, .2); }
+.countdown-section .countdown strong { font-size: clamp(32px, 5vw, 48px); color: #fff9ec; font-weight: 400; }
+.countdown-section .countdown span { color: #e5ddcb; margin-top: 5px; font-size: 9px; }
+.countdown-note { margin: 28px 0 0; font: italic 15px/1.9 var(--serif); color: #e9e1d0; }
+.closing-content { width: 100%; max-width: 900px; }
+.closing-content h2 { font-size: clamp(46px, 6.5vw, 78px); line-height: 1.25; }
+.closing-content strong { font-size: clamp(24px, 3vw, 32px); line-height: 1.6; }
+footer { gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .hero h1 { flex-direction: column; gap: 0; font-size: clamp(58px, 11vw, 88px); margin-block: 22px; }
+  .hero h1 i { font-size: .5em; line-height: 1.1; }
+  .hero-content { padding: 42px 22px; }
+  .hero-script { font-size: 32px; }
+  .invitation { margin: 32px 22px; padding: 44px 24px; }
+  .invitation-couple { gap: 12px; }
+  .day-content { padding-block: 64px; }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: clamp(54px, 13.5vw, 72px); }
+  .hero-date { letter-spacing: .1em; }
+  .hero-script { font-size: 28px; }
+  .hero-side-note { display: none; }
+  .invitation { margin-inline: 16px; padding: 36px 18px; }
+  .invitation .eyebrow { font-size: 8px; letter-spacing: .13em; }
+  .invitation-couple { gap: 6px; margin-block: 28px; }
+  .invitation-couple strong { font-size: clamp(24px, 6.2vw, 32px); }
+  .invitation-ampersand { font-size: 24px; }
+  .couple-label { font-size: 8px; letter-spacing: .16em; }
+  .invitation-copy, .invitation-date { font-size: 13px; }
+  .invitation .lunar-date { font-size: 10px; }
+  .rsvp { padding: 60px 20px; }
+  .rsvp-form { padding: 24px 18px; }
+  .rsvp-form .choice-row { grid-template-columns: 1fr; }
+  .rsvp-form input:not([type=radio]), .rsvp-form select { font-size: 16px; }
+  .countdown-shell { padding: 40px 18px; }
+  .countdown-section .countdown div { padding-inline: 8px; }
+  .countdown-section .countdown span { font-size: 8px; }
+  .countdown-note { font-size: 13px; }
+  footer { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 375px) {
+  .invitation-couple { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .invitation-couple strong { font-size: 36px; }
+  .invitation-couple .couple-label { margin-bottom: 2px; }
+  .invitation-ampersand { font-size: 24px; line-height: 1; }
+}

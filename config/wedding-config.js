@@ -1,21 +1,16 @@
 /* Thông tin và đường dẫn ảnh của website Wedding New. */
 window.WEDDING_CONFIG = {
-  groom: "Tên chú rể",
-  bride: "Tên cô dâu",
-  monogram: "M&A",
-  weddingDate: "2026-12-20T09:00:00+07:00",
-  rsvpDeadline: "10.12.2026",
-  ceremony: {
-    time: "09:00 · 20.12.2026",
-    place: "Lễ thành hôn",
-    address: "Nhập địa chỉ tổ chức lễ",
-    mapUrl: ""
-  },
+  groom: "Tùng Dương",
+  bride: "Hoàng Hương",
+  monogram: "D&H",
+  weddingDate: "2026-12-27T00:00:00+07:00",
+  lunarDate: "19/11/2026 âm lịch",
+  rsvpDeadline: "trước ngày cưới",
   reception: {
-    time: "11:00 · 20.12.2026",
-    place: "Tiệc mừng",
-    address: "Nhập địa chỉ tổ chức tiệc",
-    mapUrl: ""
+    time: "Thời gian sẽ được cập nhật",
+    place: "NHÀ ĐA NĂNG CÔNG TY SUPE PHỐT PHÁT VÀ HÓA CHẤT LÂM THAO",
+    address: "Nhà Đa Năng, Công ty Supe Phốt Phát và Hóa Chất Lâm Thao",
+    mapUrl: "https://maps.app.goo.gl/B1P8VQSqhZxmkgfYA"
   },
   images: {
     hero: "assets/images/hero/cover.jpg",
@@ -36,6 +31,5 @@ window.WEDDING_CONFIG = {
       "assets/images/gallery/img%20(11).jpg"
     ]
   },
-  /* Google Apps Script Web App - Wedding RSVP */
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbysQrFzYleNkiQCaXFEJWDNh3YIrSA482u7PyZhDFpZPGhhHUsEje1XknOCBAGBi0kN/exec"
 };
