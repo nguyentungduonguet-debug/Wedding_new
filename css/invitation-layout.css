@@ -190,3 +190,23 @@ footer { gap: 18px; flex-wrap: wrap; }
   .invitation-couple .couple-label { margin-bottom: 2px; }
   .invitation-ampersand { font-size: 24px; line-height: 1; }
 }
+
+/* Wedding day: solar and lunar dates displayed together. */
+.day-date { margin-bottom: 5px; }
+.day-lunar-date { margin: 0 0 28px; color: #f4ecdd; font: 400 clamp(15px, 1.8vw, 19px)/1.7 var(--serif); letter-spacing: .04em; }
+.family-event-grid .event-place { font-size: clamp(16px, 1.75vw, 20px); line-height: 1.5; }
+
+/* Story: centered message between photos, with gratitude beneath both images. */
+@media (min-width: 1001px) {
+  .story-layout { align-items: center; }
+  .story-copy { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .story-copy p { margin: 0; }
+}
+.story-thanks { max-width: 770px; margin: 44px auto 0; text-align: center; color: var(--ink); font: 400 clamp(16px, 1.6vw, 19px)/1.9 var(--serif); }
+@media (max-width: 1000px) { .story-copy { text-align: center; } .story-copy p { margin: 0; } }
+@media (max-width: 520px) { .story-thanks { margin-top: 30px; padding-inline: 8px; } .day-lunar-date { margin-bottom: 23px; } }
+
+/* Album photos appear one after another when scrolled into view. */
+.gallery-animated .gallery-item { opacity: 0; transform: translateY(34px) scale(.96); transition: opacity .75s ease, transform .85s cubic-bezier(.22,.75,.26,1); }
+.gallery-animated .gallery-item.gallery-item-visible { opacity: 1; transform: translateY(0) scale(1); }
+@media (prefers-reduced-motion: reduce) { .gallery-animated .gallery-item { opacity: 1; transform: none; transition: none; } }

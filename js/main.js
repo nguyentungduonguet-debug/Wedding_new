@@ -7,6 +7,7 @@
   put("[data-monogram]", cfg.monogram || "D&H");
   put("[data-couple]", (cfg.groom || "Tên chú rể") + " & " + (cfg.bride || "Tên cô dâu"));
   put("[data-rsvp-deadline]", cfg.rsvpDeadline || "trước ngày cưới");
+  put("[data-lunar-date]", cfg.lunarDate || "19/11/2026 âm lịch");
   [["reception", cfg.reception], ["bride-reception", cfg.brideReception]].forEach(([prefix, reception]) => {
     put(`[data-${prefix}-label]`, reception?.label);
     put(`[data-${prefix}-ceremony]`, reception?.ceremony);

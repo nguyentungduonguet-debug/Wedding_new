@@ -38,7 +38,7 @@
 
     try {
       if (!endpoint) {
-        status.textContent = 'Form đang ở chế độ xem thử. Hãy cấu hình rsvpEndpoint trong config/wedding-config.js để lưu dữ liệu.';
+        status.textContent = 'Form đang ở chế độ xem thử. Hãy cấu hình rsvpEndpoint trong config/wedding-config.js để lưu dữ liệu';
         status.className = 'form-status is-demo';
         return;
       }
@@ -53,13 +53,13 @@
         body: body.toString()
       });
 
-      status.textContent = 'Đã gửi yêu cầu xác nhận. Cảm ơn bạn! Nếu cần kiểm tra, vui lòng liên hệ cô dâu chú rể.';
+      status.textContent = 'Đã gửi yêu cầu xác nhận. Cảm ơn bạn! Nếu cần kiểm tra, vui lòng liên hệ cô dâu chú rể';
       status.className = 'form-status is-success';
       form.reset();
       syncLocationRequirement();
     } catch (error) {
       console.error('RSVP submit failed:', error);
-      status.textContent = 'Chưa gửi được yêu cầu. Vui lòng kiểm tra kết nối mạng và thử lại sau.';
+      status.textContent = 'Chưa gửi được yêu cầu. Vui lòng kiểm tra kết nối mạng và thử lại sau';
       status.className = 'form-status is-error';
     } finally {
       button.disabled = false;
