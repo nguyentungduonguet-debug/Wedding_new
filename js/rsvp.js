@@ -3,15 +3,12 @@
   const status = document.getElementById('formStatus');
   if (!form || !status) return;
 
-  const locationSelect = document.getElementById('attendanceLocation');
+  const locationRadios = form.querySelectorAll('input[name="attendanceLocation"]');
   const attendanceRadios = form.querySelectorAll('input[name="attendance"]');
   const syncLocationRequirement = () => {
     const attending = form.querySelector('input[name="attendance"]:checked')?.value === 'yes';
-    if (locationSelect) {
-      locationSelect.required = attending;
-      locationSelect.disabled = !attending;
-      if (!attending) locationSelect.value = '';
-    }
+    // Every choice remains available; attendance only changes validation at submission.
+    locationRadios.forEach(radio => { radio.required = attending; });
   };
   attendanceRadios.forEach(radio => radio.addEventListener('change', syncLocationRequirement));
   syncLocationRequirement();
@@ -21,6 +18,8 @@
     if (!form.reportValidity()) return;
 
     const data = Object.fromEntries(new FormData(form).entries());
+    // Preserve visible selections, but omit a venue from a declined RSVP.
+    if (data.attendance === 'no') data.attendanceLocation = '';
     const params = new URLSearchParams(location.search);
     data.guestToken = params.get('id') || '';
     data.recipient = params.get('to') || '';

@@ -20,7 +20,7 @@
       day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'
     }).formatToParts(date);
     const part = type => parts.find(item => item.type === type)?.value || '';
-    put('[data-envelope-date]', part('day') + ' · ' + part('month') + ' · ' + part('year'));
+    put('[data-envelope-date]', part('day') + '.' + part('month') + '.' + part('year'));
   }
 
   const background = [...document.querySelectorAll('body > .site-header, body > main, body > footer, body > .lightbox')]

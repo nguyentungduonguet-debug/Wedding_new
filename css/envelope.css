@@ -50,7 +50,7 @@ body.envelope-locked { position: fixed; inset: 0; width: 100%; overflow: hidden;
 }
 .envelope-names > span { display: block; max-width: 100%; }
 .envelope-name-and { font: italic 32px/1.1 var(--serif); color: #f0dfbd; }
-.envelope-date { margin: 18px 0 0; color: #f5eee1; font: 400 11px/1.8 var(--sans); letter-spacing: .22em; }
+.envelope-date { margin: 20px 0 0; color: #f5eee1; font: 500 24px/1.4 var(--serif); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
 .envelope-to { margin: 30px 0 0; color: #f5eee1; font: 400 13px/1.8 var(--sans); }
 .envelope-to strong { display: block; max-width: 520px; margin: 5px auto 0; font: italic 400 25px/1.5 var(--serif); color: #fffaf1; overflow-wrap: anywhere; }
 .envelope-trigger {
@@ -97,7 +97,7 @@ body.envelope-locked { position: fixed; inset: 0; width: 100%; overflow: hidden;
   .envelope-eyebrow { margin-bottom: 12px; font-size: 13px; letter-spacing: .14em; }
   .envelope-names { gap: 2px; font-size: clamp(40px, 10.6vw, 58px); }
   .envelope-name-and { font-size: 24px; }
-  .envelope-date { margin-top: 13px; font-size: 10px; letter-spacing: .18em; }
+  .envelope-date { margin-top: 15px; font-size: 21px; letter-spacing: .1em; }
   .envelope-to { margin-top: auto; padding-top: 32px; font-size: 12px; }
   .envelope-to strong { max-width: 310px; font-size: 23px; line-height: 1.4; }
   .envelope-trigger { margin-top: 19px; }

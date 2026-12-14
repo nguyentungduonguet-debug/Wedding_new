@@ -7,20 +7,25 @@ Website thiệp cưới một trang, xây dựng bằng HTML, CSS và JavaScript
 Bản thiệp đã chỉnh sửa trong project này là mốc nội dung cho các lần cập nhật tiếp theo. Chỉ thay các thông tin dưới đây khi có yêu cầu mới của chủ thiệp.
 
 - Chú rể: **Tùng Dương**. Cô dâu: **Hoàng Hương**.
-- Ngày cưới: **Chủ nhật, 27/12/2026**; âm lịch **19/11/2026**.
+- Ngày cưới: **27.12.2026**. Các vị trí hiển thị ngày dùng định dạng có dấu chấm; số ngày trên ảnh bìa chính và phần thời gian, địa điểm được phóng to. Giao diện không hiển thị dòng thứ hoặc ngày âm lịch.
+- Màn hình mở thiệp bằng ảnh cưới ghi **SAVE THE DATE**; phần ảnh bìa chính sau khi mở thiệp ghi **“We're getting married!”**.
 
-| Tiệc | Nghi lễ | Thời gian | Địa điểm |
+| Bên gia đình | Nghi lễ | Thời gian | Địa điểm |
 | --- | --- | --- | --- |
-| NHÀ TRAI * PHÚ THỌ | LỄ THÀNH HÔN | 16h30 | TẠI NHÀ ĐA NĂNG — Công ty Supe Phốt Phát và Hóa Chất Lâm Thao |
-| NHÀ GÁI * HẢI PHÒNG | LỄ VU QUY | 10h00 | TẠI TƯ GIA NHÀ GÁI — Phường Bắc An Phụ, thành phố Hải Phòng |
+| NHÀ GÁI ♥ HẢI PHÒNG | LỄ VU QUY | 10:00 | TẠI TƯ GIA NHÀ GÁI — Phường Bắc An Phụ, thành phố Hải Phòng |
+| NHÀ TRAI ♥ PHÚ THỌ | LỄ THÀNH HÔN | 16:30 | TẠI NHÀ ĐA NĂNG — Công ty Supe Phốt Phát và Hóa Chất Lâm Thao |
 
-Tên nghi lễ nằm ở dòng riêng dưới tiêu đề từng bên. Liên kết chỉ đường nhà gái dùng nguyên URL Google Maps người dùng đã cung cấp, lưu tại `brideReception.mapUrl` trong `config/wedding-config.js` và đồng bộ trong `index.html`.
+Nhà gái đứng trước nhà trai. Dấu phân cách giữa bên gia đình và địa phương là hình trái tim; tên nghi lễ nằm ở dòng riêng ngay dưới tiêu đề. Liên kết chỉ đường nhà gái dùng nguyên URL Google Maps người dùng đã cung cấp, lưu tại `brideReception.mapUrl` trong `config/wedding-config.js` và đồng bộ trong `index.html`.
 
-Màn hình mở thiệp dùng ảnh cưới `assets/images/hero/cover.jpg`, có nút **MỞ THIỆP** và dòng **“Trân trọng kính mời + tên khách”**. Cả màn hình mở thiệp và phần ảnh bìa chính đều ghi chính xác **“Save a date”**. Trên ảnh bìa chính, tên chú rể, dấu **&** và tên cô dâu được căn giữa trên ba dòng riêng; đã bỏ liên kết **XEM LỜI MỜI**. Nội dung bên trong giữ tông kem/olive.
+Màn hình mở thiệp dùng ảnh cưới `assets/images/hero/cover.jpg`, có nút **MỞ THIỆP** và dòng **“Trân trọng kính mời + tên khách”**. Trên ảnh bìa chính, tên chú rể, dấu **&** và tên cô dâu được căn giữa trên ba dòng riêng. Nội dung bên trong giữ tông kem/olive.
 
-Câu lời mời: **“Đến dự tiệc mừng Lễ Vu Quy và Lễ Thành Hôn của chúng mình”**.
+Phần lời mời bắt đầu trực tiếp bằng tiêu đề **“Trân trọng kính mời”**, tiếp đến là tên khách và câu **“Đến dự tiệc mừng Lễ Vu Quy và Lễ Thành Hôn của chúng mình”**. Phần này không lặp lại ngày hoặc giờ. Câu **“Sự hiện diện và những lời chúc tốt đẹp của bạn sẽ làm ngày vui của chúng mình thêm trọn vẹn.”** hiển thị trên một dòng ở màn hình rộng; trên màn hình nhỏ, chữ được xuống dòng tự nhiên để vẫn dễ đọc.
 
-Thứ tự các phần: màn hình mở thiệp bằng ảnh cưới, ảnh bìa chính, lời mời, thời gian và địa điểm của hai gia đình, câu chuyện, album, xác nhận tham dự, đếm ngược, lời cảm ơn.
+Phần **HÀNH TRÌNH YÊU THƯƠNG** dùng hai ảnh cưới và ba đoạn văn nhẹ nhàng về sự đồng hành, những điều giản dị trong tình yêu và lời cảm ơn gia đình, bạn bè. Nội dung không gắn thêm mốc thời gian hoặc sự kiện cá nhân chưa được chủ thiệp cung cấp.
+
+Bộ đếm ngược hiển thị số ngày không có số 0 đệm ở đầu, ví dụ **11**. Giờ, phút và giây vẫn hiển thị bằng hai chữ số.
+
+Thứ tự các phần: màn hình mở thiệp bằng ảnh cưới, ảnh bìa chính, lời mời, thời gian và địa điểm của hai gia đình, hành trình yêu thương, album, xác nhận tham dự, quà mừng cưới, đếm ngược, lời cảm ơn.
 
 ## Chạy thử
 Mở thư mục bằng VS Code và chạy `index.html` với Live Server.
@@ -34,6 +39,7 @@ Mở thư mục bằng VS Code và chạy `index.html` với Live Server.
 - `assets/images/gallery/`: 11 ảnh album cưới.
 
 ## Font chữ tiếng Việt
+- Great Vibes: tên cô dâu/chú rể và các dòng chữ viết tay.
 - Be Vietnam Pro: nội dung, menu, biểu mẫu; tối ưu hiển thị tiếng Việt rõ nét.
 - Noto Serif: tiêu đề và phần nội dung nhấn mạnh, hỗ trợ dấu tiếng Việt.
 - Italianno: chữ viết tay trang trí ngắn.
@@ -41,6 +47,12 @@ Font được tải từ Google Fonts; cần kết nối Internet khi mở websi
 
 ## Ảnh
 Ảnh có sẵn trong `assets/images` đã được khai báo và gắn vào hero, phần câu chuyện, ảnh kết thúc và album. Muốn thay ảnh, thay file tương ứng hoặc sửa đường dẫn trong `config/wedding-config.js`.
+
+## Quà mừng cưới — chờ mã QR
+
+Phần `#gifts` nằm sau xác nhận tham dự và trước đếm ngược, gồm **Quà mừng cưới cô dâu** ở trước và **Quà mừng cưới chú rể** ở sau. Mỗi ô hiện tên người nhận cùng dòng **“Mã QR sẽ được cập nhật”** và biểu tượng quà tặng trang trí.
+
+Chủ thiệp sẽ gửi mã QR sau. Hiện chưa có ảnh QR, số tài khoản hoặc liên kết nhận tiền; không tạo dữ liệu thay thế. Khi được cung cấp, chỉ thêm đúng mã QR và thông tin của chủ thiệp.
 
 ## Nhạc thiệp cưới — tạm hoãn
 
@@ -68,6 +80,10 @@ Khi tạo link, mã hóa tên khách bằng `URLSearchParams` hoặc `encodeURIC
 
 `rsvpEndpoint` hiện đã được cấu hình trong `config/wedding-config.js`. Form không yêu cầu nhập họ tên hoặc số điện thoại; tên khách được lấy từ tham số `to` của link để tương thích với endpoint hiện có.
 
-Form gồm lựa chọn có/không tham dự, địa điểm và số người tham dự. Địa điểm có đúng ba lựa chọn: **Nhà trai**, **Nhà gái**, **Cả nhà trai và nhà gái**. Khi chọn có tham dự, khách cần chọn địa điểm; khi chọn không tham dự, mục địa điểm được tắt.
+Các lựa chọn có/không tham dự, địa điểm và số người tham dự đều hiển thị sẵn thành các nút chọn, không dùng danh sách thả xuống. Khách có thể chọn địa điểm hoặc số người ngay từ đầu, không cần chọn mục trước để mở mục sau.
+
+Địa điểm có đúng ba lựa chọn: **Phú Thọ** với **16h30** ở phía dưới, **Hải Phòng** với **10h** ở phía dưới, và **Cả hai** với hai khung giờ. Số người có các lựa chọn từ **1 đến 5**, mặc định là **1 người**.
+
+Khi xác nhận có tham dự, khách cần chọn địa điểm trước khi gửi. Các lựa chọn vẫn hiển thị và có thể thao tác khi thay đổi câu trả lời về việc tham dự.
 
 Luồng gửi dùng Google Apps Script với `no-cors`, nên trình duyệt không đọc được phản hồi xác nhận cuối cùng. Việc có cấu hình endpoint không đồng nghĩa đã kiểm chứng dữ liệu được lưu; cần đối chiếu dòng mới trong tab `RSVP` khi thực hiện một lần gửi kiểm tra được cho phép. Các lần kiểm tra giao diện và link cá nhân hóa không tự gửi RSVP.

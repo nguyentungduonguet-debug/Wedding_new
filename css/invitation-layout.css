@@ -1,4 +1,4 @@
-/* Invitation flow: cover, invitation, reception, story, album, RSVP, countdown, thanks. */
+/* Invitation flow: cover, invitation, bride/groom ceremonies, story, album, RSVP, gifts, countdown, thanks. */
 .hero-image { background-image: url("../assets/images/hero/cover.jpg"); }
 .story-photo-one { background-image: url("../assets/images/gallery/img%20(1).jpg"); }
 .story-photo-two { background-image: url("../assets/images/gallery/img%20(2).jpg"); }
@@ -15,6 +15,7 @@
   font-size: clamp(60px, 7.2vw, 100px);
   line-height: 1.2;
 }
+.hero h1[tabindex="-1"]:focus { outline: none; }
 .hero h1 > span { display: block; }
 .hero h1 i { display: block; padding: 0; font-size: .46em; line-height: 1.15; }
 .hero-content .save-date {
@@ -23,7 +24,7 @@
   letter-spacing: .02em;
   text-transform: none;
 }
-.hero-date { margin-bottom: 12px; }
+.hero-date { margin: 24px 0 12px; font: 500 clamp(36px, 5vw, 64px)/1.25 var(--serif); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .main-nav { gap: clamp(16px, 2.3vw, 32px); }
 
 .invitation {
@@ -59,14 +60,13 @@
 .invitation-ampersand { font: italic 38px var(--serif); color: var(--taupe); }
 .invitation-date { margin: 0; font: 400 15px/1.8 var(--serif); }
 .invitation .lunar-date { color: #81745f; margin-top: 5px; }
-.invitation .intro-copy { max-width: 590px; margin: 24px auto; }
+.invitation .intro-copy { max-width: none; margin: 24px auto; font-size: 14px; white-space: nowrap; }
 .invitation-details-link { display: inline-flex; gap: 12px; align-items: center; padding: 10px 0; font-size: 9px; letter-spacing: .14em; color: var(--olive-dark); border-bottom: 1px solid var(--line); }
 
 .day-content { text-align: center; padding-block: 76px; }
 .day-content .section-heading { font-size: clamp(34px, 5vw, 58px); }
 .day-content .section-heading em { color: #eadcc4; }
-.day-date { margin-bottom: 8px; }
-.day-content .lunar-date { margin-bottom: 24px; }
+.day-date { margin: 22px 0 30px; font: 500 clamp(30px, 4vw, 46px)/1.3 var(--serif); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .family-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .family-event-grid .event-card {
   display: flex;
@@ -84,7 +84,17 @@
 .family-event-grid .map-link { margin-top: auto; padding: 10px 0 5px; }
 .reception-note { margin: 24px auto 0; max-width: 520px; font: italic 15px/1.9 var(--serif); color: #eee5d7; }
 .day-content .calendar-button { margin-top: 22px; }
-.story .section-kicker { text-align: center; }
+.story .section-kicker { text-align: center; margin-bottom: 38px; }
+.story .story-kicker { margin: 0; font-size: 12px; }
+.story-copy p { margin: 0 0 20px; font-size: 16px; line-height: 1.9; }
+.story-copy p:last-child { margin-bottom: 0; }
+@media (min-width: 1001px) {
+  .story-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 1000px) {
+  .story-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-copy { grid-column: 1 / -1; grid-row: 2; max-width: 660px; margin: auto; padding: 24px 8px 0; }
+}
 .story .section-heading, .album .section-heading { font-size: clamp(36px, 5vw, 58px); }
 
 .rsvp {
@@ -103,6 +113,24 @@
 .rsvp-form .choice-row input { flex-shrink: 0; }
 .rsvp-form .submit-button { border-radius: 6px; }
 .rsvp-form .privacy-note { margin-bottom: 0; }
+
+.gifts { max-width: 1040px; padding-block: 76px; text-align: center; }
+.gifts .section-heading { font-size: clamp(36px, 5vw, 52px); }
+.gifts .section-subtitle { max-width: 570px; margin: 18px auto 0; }
+.gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 38px; }
+.gift-card { min-width: 0; padding: 34px 24px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 253, 249, .8); }
+.gift-card h3 { margin: 0; font: 500 clamp(18px, 2.1vw, 22px)/1.5 var(--serif); color: var(--olive-dark); }
+.gift-recipient { margin: 12px 0 24px; font: 400 38px/1.3 "Great Vibes", cursive; color: var(--olive-dark); }
+.gift-qr-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: min(220px, 100%); min-height: 210px; margin: auto; padding: 24px 18px; border: 1px dashed #b6b69f; border-radius: 9px; background: #f5f2e9; color: var(--olive-dark); }
+.gift-qr-placeholder svg { display: block; width: 54px; height: 54px; color: #929579; }
+.gift-qr-placeholder p { margin: 0; font-size: 12px; line-height: 1.8; }
+.closing-content .closing-date { font: 400 clamp(24px, 3vw, 32px)/1.5 var(--serif); letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .invitation .intro-copy { white-space: normal; }
+  .gifts { padding: 56px 22px; }
+  .gift-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .gift-card { padding: 30px 20px; }
+}
 
 .countdown-section { background: var(--olive-dark); color: #fff9ec; text-align: center; }
 .countdown-shell { max-width: 800px; margin: auto; padding: 52px 24px; }

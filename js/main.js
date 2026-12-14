@@ -7,7 +7,6 @@
   put("[data-monogram]", cfg.monogram || "D&H");
   put("[data-couple]", (cfg.groom || "Tên chú rể") + " & " + (cfg.bride || "Tên cô dâu"));
   put("[data-rsvp-deadline]", cfg.rsvpDeadline || "trước ngày cưới");
-  put("[data-lunar-date]", cfg.lunarDate || "");
   [["reception", cfg.reception], ["bride-reception", cfg.brideReception]].forEach(([prefix, reception]) => {
     put(`[data-${prefix}-label]`, reception?.label);
     put(`[data-${prefix}-ceremony]`, reception?.ceremony);
@@ -24,21 +23,22 @@
 
   const date = new Date(cfg.weddingDate || "2026-12-27T00:00:00+07:00");
   if (!Number.isNaN(date.getTime())) {
-    const long = new Intl.DateTimeFormat("vi-VN", {weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"}).format(date).toUpperCase();
-    const short = new Intl.DateTimeFormat("vi-VN", {day:"2-digit",month:"2-digit",year:"numeric"}).format(date);
-    const month = new Intl.DateTimeFormat("en",{month:"short"}).format(date).toUpperCase();
-    put("[data-date-long]", long);
-    put("[data-short-date]", short);
-    put("[data-day]", String(date.getDate()).padStart(2,"0"));
-    put("[data-month]", month);
-    put("[data-year]", String(date.getFullYear()));
-    const nextDay = new Date(date);
-    nextDay.setDate(nextDay.getDate() + 1);
-    const ymd = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh"
+    }).formatToParts(date);
+    const part = type => parts.find(item => item.type === type)?.value || "";
+    const day = part("day"), month = part("month"), year = part("year");
+    const numeric = day + "." + month + "." + year;
+    put("[data-date-numeric], [data-short-date]", numeric);
+    put("[data-day]", day);
+    put("[data-year]", year);
+    const start = year + month + day;
+    const nextDay = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day) + 1));
+    const end = nextDay.toISOString().slice(0, 10).replace(/-/g, "");
     const title = encodeURIComponent("Tiệc cưới " + (cfg.groom || "") + " & " + (cfg.bride || ""));
     const details = encodeURIComponent([
-      ["Nhà trai", cfg.reception, "Chỉ đường"],
-      ["Nhà gái", cfg.brideReception, "Chỉ đường"]
+      ["Nhà gái", cfg.brideReception, "Chỉ đường"],
+      ["Nhà trai", cfg.reception, "Chỉ đường"]
     ].filter(([, reception]) => reception).map(([family, reception, mapLabel]) => [
       (reception.label || family) + (reception.time ? ": " + reception.time : ""),
       reception.ceremony || "",
@@ -46,7 +46,7 @@
       reception.mapUrl ? mapLabel + ": " + reception.mapUrl : ""
     ].filter(Boolean).join("\n")).join("\n\n"));
     const cal = $("[data-calendar-link]");
-    if (cal) cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + title + "&dates=" + ymd(date) + "/" + ymd(nextDay) + "&details=" + details;
+    if (cal) cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + title + "&dates=" + start + "/" + end + "&details=" + details;
   }
 
   const hero = $(".hero-image"), story1 = $(".story-photo-one"), story2 = $(".story-photo-two"), closing = $(".closing-photo"), day = $(".day-image");

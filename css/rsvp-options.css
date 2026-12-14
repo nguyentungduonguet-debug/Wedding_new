@@ -1,0 +1,84 @@
+/* RSVP choices stay visible and available before attendance is selected. */
+.rsvp-form fieldset { min-width: 0; }
+.rsvp-form .location-choice-grid,
+.rsvp-form .count-choice-grid {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 6px;
+}
+.rsvp-form .location-choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rsvp-form .count-choice-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.rsvp-form .location-choice,
+.rsvp-form .count-choice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  letter-spacing: normal;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color .18s, background .18s;
+}
+.rsvp-form .location-choice input,
+.rsvp-form .count-choice input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 16px;
+  accent-color: var(--olive-dark);
+}
+.rsvp-form .location-choice-copy { display: block; min-width: 0; }
+.rsvp-form .location-choice-copy strong {
+  display: block;
+  font: 500 17px/1.45 var(--serif);
+}
+.rsvp-form .location-choice-copy small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.rsvp-form .count-choice {
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-height: 74px;
+  padding: 12px 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.rsvp-form .count-choice span { min-width: 0; }
+.rsvp-form .location-choice:hover,
+.rsvp-form .count-choice:hover { border-color: #a6a78e; }
+.rsvp-form .location-choice:has(input:checked),
+.rsvp-form .count-choice:has(input:checked) {
+  border-color: var(--olive-dark);
+  background: #f1f1e8;
+}
+.rsvp-form .location-choice:has(input:focus-visible),
+.rsvp-form .count-choice:has(input:focus-visible) {
+  outline: 2px solid var(--olive-dark);
+  outline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .rsvp-form .location-choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .rsvp-form .location-choice { min-height: 72px; padding: 13px 15px; }
+  .rsvp-form .location-choice-copy strong { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .rsvp-form .count-choice-grid { gap: 5px; }
+  .rsvp-form .count-choice { padding-inline: 2px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-form .location-choice,
+  .rsvp-form .count-choice { transition: none; }
+}
