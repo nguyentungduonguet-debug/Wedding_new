@@ -8,12 +8,17 @@
   put("[data-couple]", (cfg.groom || "Tên chú rể") + " & " + (cfg.bride || "Tên cô dâu"));
   put("[data-rsvp-deadline]", cfg.rsvpDeadline || "trước ngày cưới");
   put("[data-lunar-date]", cfg.lunarDate || "");
-  put("[data-reception-time]", cfg.reception?.time);
-  put("[data-reception-place]", cfg.reception?.place);
-  put("[data-reception-address]", cfg.reception?.address);
-  const map = $("[data-reception-map]");
-  if (cfg.reception?.mapUrl) map.href = cfg.reception.mapUrl;
-  else map.hidden = true;
+  [["reception", cfg.reception], ["bride-reception", cfg.brideReception]].forEach(([prefix, reception]) => {
+    put(`[data-${prefix}-time]`, reception?.time);
+    put(`[data-${prefix}-place]`, reception?.place);
+    put(`[data-${prefix}-address]`, reception?.address);
+    const map = $(`[data-${prefix}-map]`);
+    if (!map) return;
+    if (reception?.mapUrl) {
+      map.href = reception.mapUrl;
+      map.hidden = false;
+    } else map.hidden = true;
+  });
 
   const date = new Date(cfg.weddingDate || "2026-12-27T00:00:00+07:00");
   if (!Number.isNaN(date.getTime())) {
@@ -29,9 +34,16 @@
     nextDay.setDate(nextDay.getDate() + 1);
     const ymd = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
     const title = encodeURIComponent("Tiệc cưới " + (cfg.groom || "") + " & " + (cfg.bride || ""));
-    const details = encodeURIComponent((cfg.reception?.place || "") + " - " + (cfg.reception?.address || "") + (cfg.reception?.mapUrl ? " | Google Maps: " + cfg.reception.mapUrl : ""));
+    const details = encodeURIComponent([
+      ["Nhà trai", cfg.reception, "Chỉ đường"],
+      ["Nhà gái", cfg.brideReception, "Xem khu vực"]
+    ].filter(([, reception]) => reception).map(([family, reception, mapLabel]) => [
+      family + (reception.time ? ": " + reception.time : ""),
+      [reception.place, reception.address].filter(Boolean).join(", "),
+      reception.mapUrl ? mapLabel + ": " + reception.mapUrl : ""
+    ].filter(Boolean).join("\n")).join("\n\n"));
     const cal = $("[data-calendar-link]");
-    cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + title + "&dates=" + ymd(date) + "/" + ymd(nextDay) + "&details=" + details;
+    if (cal) cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + title + "&dates=" + ymd(date) + "/" + ymd(nextDay) + "&details=" + details;
   }
 
   const hero = $(".hero-image"), story1 = $(".story-photo-one"), story2 = $(".story-photo-two"), closing = $(".closing-photo"), day = $(".day-image");

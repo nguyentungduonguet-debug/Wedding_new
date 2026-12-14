@@ -24,6 +24,8 @@
     const params = new URLSearchParams(location.search);
     data.guestToken = params.get('id') || '';
     data.recipient = params.get('to') || '';
+    // Keep the existing RSVP endpoint compatible without asking guests to enter a name.
+    data.guestName = data.recipient.trim().slice(0, 100) || 'Khách mời';
     data.submittedAt = new Date().toISOString();
 
     const endpoint = String(window.WEDDING_CONFIG?.rsvpEndpoint || '').trim();

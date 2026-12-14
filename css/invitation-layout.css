@@ -62,7 +62,20 @@
 .day-content .section-heading em { color: #eadcc4; }
 .day-date { margin-bottom: 8px; }
 .day-content .lunar-date { margin-bottom: 24px; }
-.single-event-grid .event-place { margin-inline: auto; }
+.family-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.family-event-grid .event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 36px 28px 38px;
+}
+.family-event-grid .event-card + .event-card { border-left: 1px solid rgba(255, 255, 255, .3); border-top: 0; }
+.family-event-grid .event-card h3 { margin: 12px 0 18px; font-size: clamp(24px, 2.4vw, 32px); }
+.family-event-grid .event-time { margin: 0 0 20px; font-size: clamp(26px, 3vw, 36px); }
+.family-event-grid .event-place { margin: 0 0 8px; font: 600 clamp(15px, 1.7vw, 19px)/1.6 var(--serif); letter-spacing: .025em; }
+.family-event-grid .event-address { max-width: 32ch; margin: 0 0 24px; font-size: 13px; line-height: 1.9; }
+.family-event-grid .map-link { margin-top: auto; padding: 10px 0 5px; }
 .reception-note { margin: 24px auto 0; max-width: 520px; font: italic 15px/1.9 var(--serif); color: #eee5d7; }
 .day-content .calendar-button { margin-top: 22px; }
 .story .section-kicker { text-align: center; }
@@ -107,6 +120,11 @@ footer { gap: 18px; flex-wrap: wrap; }
   .invitation { margin: 32px 22px; padding: 44px 24px; }
   .invitation-couple { gap: 12px; }
   .day-content { padding-block: 64px; }
+}
+@media (max-width: 700px) {
+  .family-event-grid { grid-template-columns: minmax(0, 1fr); }
+  .family-event-grid .event-card { padding: 28px 12px 32px; }
+  .family-event-grid .event-card + .event-card { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .3); }
 }
 @media (max-width: 520px) {
   .hero h1 { font-size: clamp(54px, 13.5vw, 72px); }

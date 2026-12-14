@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8c2134">
+  <meta name="theme-color" content="#f8f6f1">
   <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng Tùng Dương và Hoàng Hương ngày 27.12.2026.">
   <title>Thiệp cưới | Tùng Dương & Hoàng Hương</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/gallery.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/polish.css">
-  <link rel="stylesheet" href="css/invitation-layout.css">
-  <link rel="stylesheet" href="css/envelope.css">
-  <link rel="stylesheet" href="css/red-theme.css">
+  <link rel="stylesheet" href="css/style.css?v=7579f3693321">
+  <link rel="stylesheet" href="css/gallery.css?v=ade78932f660">
+  <link rel="stylesheet" href="css/animations.css?v=f0f0a524ea85">
+  <link rel="stylesheet" href="css/responsive.css?v=ba2cb993c96d">
+  <link rel="stylesheet" href="css/polish.css?v=2a4dcf779938">
+  <link rel="stylesheet" href="css/invitation-layout.css?v=54f4d1d108b8">
+  <link rel="stylesheet" href="css/envelope.css?v=fd11551b034a">
+  <link rel="stylesheet" href="css/red-theme.css?v=1d2e863cd38e">
   <noscript><style>.section-shell,.section-kicker,.story-photo,.story-copy,.event-card,.rsvp-form,.closing-content{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -98,8 +98,23 @@
         <h2 class="section-heading light-heading" id="weddingDayHeading">Ngày vui <em>của chúng mình.</em></h2>
         <p class="day-date" data-date-long>CHỦ NHẬT · 27 THÁNG 12 · 2026</p>
         <p class="lunar-date" data-lunar-date>19/11/2026 âm lịch</p>
-        <div class="event-grid single-event-grid">
-          <article class="event-card"><span class="event-index">TRÂN TRỌNG ĐÓN TIẾP</span><h3>TIỆC MỪNG</h3><p class="event-time" data-reception-time>Thời gian sẽ được cập nhật</p><p class="event-place" data-reception-place>NHÀ ĐA NĂNG CÔNG TY SUPE PHỐT PHÁT VÀ HÓA CHẤT LÂM THAO</p><p class="event-address" data-reception-address>Nhà Đa Năng, Công ty Supe Phốt Phát và Hóa Chất Lâm Thao</p><a class="map-link" data-reception-map href="#" target="_blank" rel="noopener">CHỈ ĐƯỜNG ↗</a></article>
+        <div class="event-grid family-event-grid">
+          <article class="event-card" aria-labelledby="groomReceptionHeading">
+            <span class="event-index">TIỆC MỪNG</span>
+            <h3 id="groomReceptionHeading">NHÀ TRAI</h3>
+            <p class="event-time" data-reception-time>16h30</p>
+            <p class="event-place" data-reception-place>NHÀ ĐA NĂNG</p>
+            <p class="event-address" data-reception-address>Công ty Supe Phốt Phát và Hóa Chất Lâm Thao</p>
+            <a class="map-link" data-reception-map href="https://maps.app.goo.gl/B1P8VQSqhZxmkgfYA" target="_blank" rel="noopener" aria-label="Chỉ đường đến tiệc nhà trai">CHỈ ĐƯỜNG ↗</a>
+          </article>
+          <article class="event-card" aria-labelledby="brideReceptionHeading">
+            <span class="event-index">TIỆC MỪNG</span>
+            <h3 id="brideReceptionHeading">NHÀ GÁI</h3>
+            <p class="event-time" data-bride-reception-time>8h30 và 10h00</p>
+            <p class="event-place" data-bride-reception-place>TƯ GIA NHÀ GÁI</p>
+            <p class="event-address" data-bride-reception-address>Phường Bắc An Phụ, thành phố Hải Phòng</p>
+            <a class="map-link" data-bride-reception-map href="https://www.google.com/maps/search/?api=1&amp;query=Ph%C6%B0%E1%BB%9Dng%20B%E1%BA%AFc%20An%20Ph%E1%BB%A5%2C%20th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20Ph%C3%B2ng" target="_blank" rel="noopener" aria-label="Xem khu vực Bắc An Phụ trên bản đồ">XEM KHU VỰC ↗</a>
+          </article>
         </div>
         <p class="reception-note">Sự có mặt của bạn là niềm vinh hạnh của hai gia đình.</p>
         <a class="calendar-button" data-calendar-link href="#" target="_blank" rel="noopener">THÊM VÀO LỊCH CỦA BẠN ↗</a>
@@ -124,10 +139,8 @@
     <section class="rsvp section-shell" id="rsvp" aria-labelledby="rsvpHeading">
       <div class="rsvp-heading"><p class="eyebrow">HẸN GẶP BẠN TRONG NGÀY VUI</p><h2 class="section-heading" id="rsvpHeading">Xác nhận <em>tham dự</em></h2><p class="section-subtitle">Vui lòng xác nhận <span data-rsvp-deadline>trước ngày cưới</span> để chúng mình chuẩn bị chu đáo nhất.</p></div>
       <form class="rsvp-form" id="rsvpForm">
-        <div class="form-row"><label for="guestName">HỌ VÀ TÊN <sup>*</sup></label><input id="guestName" name="guestName" autocomplete="name" required maxlength="100" placeholder="Tên của bạn"></div>
-        <div class="form-row"><label for="guestPhone">SỐ ĐIỆN THOẠI</label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Số điện thoại liên hệ"></div>
         <fieldset class="form-row"><legend>BẠN SẼ THAM DỰ CHỨ? <sup>*</sup></legend><div class="choice-row"><label><input type="radio" name="attendance" value="yes" required><span>Rất vui được tham dự</span></label><label><input type="radio" name="attendance" value="no"><span>Rất tiếc, không thể tham dự</span></label></div></fieldset>
-        <div class="form-row"><label for="attendanceLocation">ĐỊA ĐIỂM BẠN THAM DỰ</label><select id="attendanceLocation" name="attendanceLocation"><option value="">Vui lòng chọn địa điểm</option><option value="Nhà gái">Nhà gái</option><option value="Nhà trai">Nhà trai</option><option value="Cả nhà gái và nhà trai">Cả nhà gái và nhà trai</option></select></div>
+        <div class="form-row"><label for="attendanceLocation">ĐỊA ĐIỂM BẠN THAM DỰ</label><select id="attendanceLocation" name="attendanceLocation"><option value="">Vui lòng chọn địa điểm</option><option value="Nhà trai">Nhà trai</option><option value="Nhà gái">Nhà gái</option><option value="Cả nhà trai và nhà gái">Cả nhà trai và nhà gái</option></select></div>
         <div class="form-row"><label for="guestCount">SỐ NGƯỜI THAM DỰ</label><select id="guestCount" name="guestCount"><option value="1">1 người</option><option value="2">2 người</option><option value="3">3 người</option><option value="4">4 người</option><option value="5">5 người</option></select></div>
         <button class="submit-button" type="submit">GỬI XÁC NHẬN <span>↗</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -156,11 +169,11 @@
   <footer><span>GỬI BẠN CÙNG YÊU THƯƠNG</span><a href="#home">VỀ ĐẦU TRANG ↑</a><span data-couple>TÙNG DƯƠNG &amp; HOÀNG HƯƠNG</span></footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới"><button id="lightboxClose" aria-label="Đóng">×</button><button id="lightboxPrev" aria-label="Ảnh trước">‹</button><img id="lightboxImage" alt="Ảnh cưới"><button id="lightboxNext" aria-label="Ảnh tiếp">›</button></div>
-  <script src="config/wedding-config.js"></script>
-  <script src="js/envelope.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/countdown.js"></script>
-  <script src="js/gallery.js"></script>
-  <script src="js/rsvp.js"></script>
+  <script src="config/wedding-config.js?v=ce0ad42bae65"></script>
+  <script src="js/envelope.js?v=51402720b0fb"></script>
+  <script src="js/main.js?v=75dea92512b4"></script>
+  <script src="js/countdown.js?v=af10a1c895b5"></script>
+  <script src="js/gallery.js?v=cb3ecbcd779a"></script>
+  <script src="js/rsvp.js?v=1d48988a7902"></script>
 </body>
 </html>
