@@ -14,40 +14,26 @@
   <link rel="stylesheet" href="css/animations.css?v=f0f0a524ea85">
   <link rel="stylesheet" href="css/responsive.css?v=ba2cb993c96d">
   <link rel="stylesheet" href="css/polish.css?v=2a4dcf779938">
-  <link rel="stylesheet" href="css/invitation-layout.css?v=54f4d1d108b8">
-  <link rel="stylesheet" href="css/envelope.css?v=fd11551b034a">
-  <link rel="stylesheet" href="css/red-theme.css?v=1d2e863cd38e">
+  <link rel="stylesheet" href="css/invitation-layout.css?v=f1c8f08823d8">
+  <link rel="stylesheet" href="css/envelope.css?v=1cd8a0c4b307">
   <noscript><style>.section-shell,.section-kicker,.story-photo,.story-copy,.event-card,.rsvp-form,.closing-content{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-  <!-- The envelope is enabled by JavaScript; the invitation remains available if it cannot load. -->
-  <div class="envelope-gate" id="envelopeGate" role="dialog" aria-modal="true" aria-labelledby="envelopeTitle" aria-describedby="envelopeHint" hidden>
+  <!-- The photo cover opens the invitation after the guest's gesture. -->
+  <div class="envelope-gate photo-cover" id="envelopeGate" role="dialog" aria-modal="true" aria-labelledby="envelopeTitle" aria-describedby="envelopeHint" hidden>
+    <img class="cover-photo" data-cover-photo src="assets/images/hero/cover.jpg" alt="" fetchpriority="high">
+    <div class="cover-shade" aria-hidden="true"></div>
     <div class="envelope-content">
       <div class="envelope-intro">
-        <p class="envelope-eyebrow">MỘT LỜI MỜI GỬI ĐẾN BẠN</p>
+        <p class="envelope-eyebrow">Save a date</p>
         <h2 class="envelope-names" id="envelopeTitle"><span data-groom>Tùng Dương</span><span class="envelope-name-and">&amp;</span><span data-bride>Hoàng Hương</span></h2>
+        <p class="envelope-date" data-envelope-date>27 · 12 · 2026</p>
         <p class="envelope-to">Trân trọng kính mời <strong data-recipient>Quý khách</strong></p>
       </div>
-      <button class="envelope-trigger" id="openEnvelope" type="button" aria-label="Mở bì thư để xem thiệp cưới">
-        <span class="envelope-scene" aria-hidden="true">
-          <span class="envelope-back"></span>
-          <span class="envelope-letter">
-            <span class="envelope-letter-kicker">SAVE THE DATE</span>
-            <span class="envelope-letter-name" data-groom>Tùng Dương</span>
-            <span class="envelope-letter-and">&amp;</span>
-            <span class="envelope-letter-name" data-bride>Hoàng Hương</span>
-            <span class="envelope-letter-date" data-envelope-date>27 · 12 · 2026</span>
-          </span>
-          <span class="envelope-fold envelope-fold-left"></span>
-          <span class="envelope-fold envelope-fold-right"></span>
-          <span class="envelope-front"></span>
-          <span class="envelope-flap"></span>
-          <span class="envelope-seal"><span data-monogram>D&amp;H</span></span>
-          <span class="envelope-front-caption">THIỆP MỜI CƯỚI <span data-envelope-date>27 · 12 · 2026</span></span>
-        </span>
-        <span class="envelope-open-label">MỞ BÌ THƯ <span aria-hidden="true">↗</span></span>
+      <button class="envelope-trigger" id="openEnvelope" type="button" aria-label="Mở thiệp cưới">
+        <span class="envelope-open-label">MỞ THIỆP <span aria-hidden="true">↗</span></span>
       </button>
-      <p class="envelope-hint" id="envelopeHint">Chạm vào bì thư để mở lời mời của chúng mình.</p>
+      <p class="envelope-hint" id="envelopeHint">Chạm để mở thiệp cưới của chúng mình.</p>
     </div>
   </div>
 
@@ -65,12 +51,10 @@
       <div class="hero-image" role="img" aria-label="Ảnh cưới cô dâu chú rể"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <p class="eyebrow light">THIỆP MỜI CƯỚI</p>
-        <p class="hero-script">Cùng với hai bên gia đình</p>
-        <h1><span data-groom>Tùng Dương</span><i>&</i><span data-bride>Hoàng Hương</span></h1>
+        <p class="hero-script save-date">Save a date</p>
+        <h1><span data-groom>Tùng Dương</span><i>&amp;</i><span data-bride>Hoàng Hương</span></h1>
         <p class="hero-date" data-date-long>CHỦ NHẬT · 27 THÁNG 12 · 2026</p>
         <p class="lunar-date" data-lunar-date>19/11/2026 âm lịch</p>
-        <a class="text-link light-link" href="#welcome">XEM LỜI MỜI <span>↓</span></a>
       </div>
       <span class="hero-side-note">A DAY TO REMEMBER · <span data-year>2026</span></span>
     </section>
@@ -79,7 +63,7 @@
       <p class="eyebrow" data-couple>Tùng Dương &amp; Hoàng Hương</p>
       <h2 class="section-heading" id="invitationHeading">Trân trọng <em>kính mời</em></h2>
       <p class="invitation-recipient" data-recipient>Quý khách</p>
-      <p class="invitation-copy">Đến dự tiệc mừng lễ thành hôn của chúng mình</p>
+      <p class="invitation-copy">Đến dự tiệc mừng Lễ Vu Quy và Lễ Thành Hôn của chúng mình</p>
       <div class="invitation-couple">
         <div><span class="couple-label">CHÚ RỂ</span><strong data-groom>Tùng Dương</strong></div>
         <span class="invitation-ampersand" aria-hidden="true">&amp;</span>
@@ -101,19 +85,21 @@
         <div class="event-grid family-event-grid">
           <article class="event-card" aria-labelledby="groomReceptionHeading">
             <span class="event-index">TIỆC MỪNG</span>
-            <h3 id="groomReceptionHeading">NHÀ TRAI</h3>
+            <h3 id="groomReceptionHeading" data-reception-label>NHÀ TRAI * PHÚ THỌ</h3>
+            <p class="event-ceremony" data-reception-ceremony>LỄ THÀNH HÔN</p>
             <p class="event-time" data-reception-time>16h30</p>
-            <p class="event-place" data-reception-place>NHÀ ĐA NĂNG</p>
+            <p class="event-place" data-reception-place>TẠI NHÀ ĐA NĂNG</p>
             <p class="event-address" data-reception-address>Công ty Supe Phốt Phát và Hóa Chất Lâm Thao</p>
             <a class="map-link" data-reception-map href="https://maps.app.goo.gl/B1P8VQSqhZxmkgfYA" target="_blank" rel="noopener" aria-label="Chỉ đường đến tiệc nhà trai">CHỈ ĐƯỜNG ↗</a>
           </article>
           <article class="event-card" aria-labelledby="brideReceptionHeading">
             <span class="event-index">TIỆC MỪNG</span>
-            <h3 id="brideReceptionHeading">NHÀ GÁI</h3>
-            <p class="event-time" data-bride-reception-time>8h30 và 10h00</p>
-            <p class="event-place" data-bride-reception-place>TƯ GIA NHÀ GÁI</p>
+            <h3 id="brideReceptionHeading" data-bride-reception-label>NHÀ GÁI * HẢI PHÒNG</h3>
+            <p class="event-ceremony" data-bride-reception-ceremony>LỄ VU QUY</p>
+            <p class="event-time" data-bride-reception-time>10h00</p>
+            <p class="event-place" data-bride-reception-place>TẠI TƯ GIA NHÀ GÁI</p>
             <p class="event-address" data-bride-reception-address>Phường Bắc An Phụ, thành phố Hải Phòng</p>
-            <a class="map-link" data-bride-reception-map href="https://www.google.com/maps/search/?api=1&amp;query=Ph%C6%B0%E1%BB%9Dng%20B%E1%BA%AFc%20An%20Ph%E1%BB%A5%2C%20th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20Ph%C3%B2ng" target="_blank" rel="noopener" aria-label="Xem khu vực Bắc An Phụ trên bản đồ">XEM KHU VỰC ↗</a>
+            <a class="map-link" data-bride-reception-map href="https://www.google.com/maps/place/C%E1%BB%ADa+h%C3%A0ng+T%E1%BA%A1p+h%C3%B3a+S%C6%A1n+H%C6%B0%E1%BB%9Dng/@21.0551234,106.4948538,1014m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31357fa16063cee7:0x246ff69da1040ab!8m2!3d21.0551184!4d106.4974287!16s%2Fg%2F11swhkvt75!5m1!1e1?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Chỉ đường đến tiệc nhà gái">CHỈ ĐƯỜNG ↗</a>
           </article>
         </div>
         <p class="reception-note">Sự có mặt của bạn là niềm vinh hạnh của hai gia đình.</p>
@@ -169,9 +155,9 @@
   <footer><span>GỬI BẠN CÙNG YÊU THƯƠNG</span><a href="#home">VỀ ĐẦU TRANG ↑</a><span data-couple>TÙNG DƯƠNG &amp; HOÀNG HƯƠNG</span></footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới"><button id="lightboxClose" aria-label="Đóng">×</button><button id="lightboxPrev" aria-label="Ảnh trước">‹</button><img id="lightboxImage" alt="Ảnh cưới"><button id="lightboxNext" aria-label="Ảnh tiếp">›</button></div>
-  <script src="config/wedding-config.js?v=ce0ad42bae65"></script>
-  <script src="js/envelope.js?v=51402720b0fb"></script>
-  <script src="js/main.js?v=75dea92512b4"></script>
+  <script src="config/wedding-config.js?v=a10db73662e2"></script>
+  <script src="js/envelope.js?v=92bdada0e3e8"></script>
+  <script src="js/main.js?v=4c59af9acaab"></script>
   <script src="js/countdown.js?v=af10a1c895b5"></script>
   <script src="js/gallery.js?v=cb3ecbcd779a"></script>
   <script src="js/rsvp.js?v=1d48988a7902"></script>

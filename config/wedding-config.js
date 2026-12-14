@@ -7,18 +7,23 @@ window.WEDDING_CONFIG = {
   lunarDate: "19/11/2026 âm lịch",
   rsvpDeadline: "trước ngày cưới",
   reception: {
+    label: "NHÀ TRAI * PHÚ THỌ",
+    ceremony: "LỄ THÀNH HÔN",
     time: "16h30",
-    place: "NHÀ ĐA NĂNG",
+    place: "TẠI NHÀ ĐA NĂNG",
     address: "Công ty Supe Phốt Phát và Hóa Chất Lâm Thao",
     mapUrl: "https://maps.app.goo.gl/B1P8VQSqhZxmkgfYA"
   },
   brideReception: {
-    time: "8h30 và 10h00",
-    place: "TƯ GIA NHÀ GÁI",
+    label: "NHÀ GÁI * HẢI PHÒNG",
+    ceremony: "LỄ VU QUY",
+    time: "10h00",
+    place: "TẠI TƯ GIA NHÀ GÁI",
     address: "Phường Bắc An Phụ, thành phố Hải Phòng",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Ph%C6%B0%E1%BB%9Dng%20B%E1%BA%AFc%20An%20Ph%E1%BB%A5%2C%20th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20Ph%C3%B2ng"
+    mapUrl: "https://www.google.com/maps/place/C%E1%BB%ADa+h%C3%A0ng+T%E1%BA%A1p+h%C3%B3a+S%C6%A1n+H%C6%B0%E1%BB%9Dng/@21.0551234,106.4948538,1014m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31357fa16063cee7:0x246ff69da1040ab!8m2!3d21.0551184!4d106.4974287!16s%2Fg%2F11swhkvt75!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
   },
   images: {
+    cover: "assets/images/hero/cover.jpg",
     hero: "assets/images/hero/cover.jpg",
     storyOne: "assets/images/gallery/img%20(1).jpg",
     storyTwo: "assets/images/gallery/img%20(2).jpg",

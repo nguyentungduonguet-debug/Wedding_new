@@ -9,6 +9,8 @@
   put("[data-rsvp-deadline]", cfg.rsvpDeadline || "trước ngày cưới");
   put("[data-lunar-date]", cfg.lunarDate || "");
   [["reception", cfg.reception], ["bride-reception", cfg.brideReception]].forEach(([prefix, reception]) => {
+    put(`[data-${prefix}-label]`, reception?.label);
+    put(`[data-${prefix}-ceremony]`, reception?.ceremony);
     put(`[data-${prefix}-time]`, reception?.time);
     put(`[data-${prefix}-place]`, reception?.place);
     put(`[data-${prefix}-address]`, reception?.address);
@@ -36,9 +38,10 @@
     const title = encodeURIComponent("Tiệc cưới " + (cfg.groom || "") + " & " + (cfg.bride || ""));
     const details = encodeURIComponent([
       ["Nhà trai", cfg.reception, "Chỉ đường"],
-      ["Nhà gái", cfg.brideReception, "Xem khu vực"]
+      ["Nhà gái", cfg.brideReception, "Chỉ đường"]
     ].filter(([, reception]) => reception).map(([family, reception, mapLabel]) => [
-      family + (reception.time ? ": " + reception.time : ""),
+      (reception.label || family) + (reception.time ? ": " + reception.time : ""),
+      reception.ceremony || "",
       [reception.place, reception.address].filter(Boolean).join(", "),
       reception.mapUrl ? mapLabel + ": " + reception.mapUrl : ""
     ].filter(Boolean).join("\n")).join("\n\n"));

@@ -1,10 +1,8 @@
-/* A paper envelope in front of the existing invitation. */
+/* Wedding photo cover in front of the invitation. */
 .envelope-gate[hidden] { display: none; }
 html.has-envelope { overflow: hidden; overscroll-behavior: none; }
 body.envelope-locked { position: fixed; inset: 0; width: 100%; overflow: hidden; }
 .envelope-gate {
-  --envelope-ink: #565c45;
-  --envelope-gold: #a98c60;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -12,143 +10,108 @@ body.envelope-locked { position: fixed; inset: 0; width: 100%; overflow: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  color: var(--envelope-ink);
-  background:
-    radial-gradient(ellipse at 12% 18%, rgba(199, 186, 157, .24), transparent 44%),
-    radial-gradient(ellipse at 90% 82%, rgba(139, 151, 113, .15), transparent 42%),
-    #f8f5ed;
+  isolation: isolate;
+  color: #fffaf1;
+  background: #30382d;
   opacity: 1;
 }
+.cover-photo,
+.cover-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cover-photo { object-fit: cover; object-position: 50% 55%; }
+.cover-shade {
+  background:
+    linear-gradient(90deg, rgba(23, 31, 25, .72), rgba(23, 31, 25, .42) 44%, rgba(23, 31, 25, .08) 76%),
+    linear-gradient(180deg, rgba(18, 26, 20, .12), transparent 55%, rgba(18, 26, 20, .3));
+}
 .envelope-content {
+  position: relative;
+  z-index: 1;
   min-height: 100%;
-  width: 100%;
-  padding: 42px 24px;
+  width: min(600px, 46%);
+  margin-left: max(32px, 5vw);
+  padding: 48px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
   text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
 }
-.envelope-intro { width: min(880px, 100%); transition: opacity .3s, transform .3s; }
-.envelope-eyebrow { margin: 0 0 20px; font: 500 10px/1.8 var(--sans); letter-spacing: .28em; color: #8c7856; }
+.envelope-intro { width: 100%; }
+.envelope-eyebrow { margin: 0 0 24px; font: 400 15px/1.6 var(--serif); letter-spacing: .17em; }
 .envelope-names {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px 22px;
+  gap: 5px;
   margin: 0;
-  font: 400 clamp(38px, 5vw, 64px)/1.3 "Great Vibes", cursive;
+  font: 400 clamp(44px, 5.1vw, 74px)/1.15 "Great Vibes", cursive;
 }
-.envelope-name-and { font: italic 28px var(--serif); color: var(--envelope-gold); }
-.envelope-to { margin: 17px 0 6px; color: #827a6d; font: 400 12px/1.8 var(--sans); }
-.envelope-to strong { display: block; max-width: 560px; margin: 4px auto 0; font: italic 400 21px/1.6 var(--serif); color: var(--envelope-ink); overflow-wrap: anywhere; }
+.envelope-names > span { display: block; max-width: 100%; }
+.envelope-name-and { font: italic 32px/1.1 var(--serif); color: #f0dfbd; }
+.envelope-date { margin: 18px 0 0; color: #f5eee1; font: 400 11px/1.8 var(--sans); letter-spacing: .22em; }
+.envelope-to { margin: 30px 0 0; color: #f5eee1; font: 400 13px/1.8 var(--sans); }
+.envelope-to strong { display: block; max-width: 520px; margin: 5px auto 0; font: italic 400 25px/1.5 var(--serif); color: #fffaf1; overflow-wrap: anywhere; }
 .envelope-trigger {
-  display: block;
-  width: min(500px, 100%);
+  display: inline-block;
+  max-width: 100%;
+  min-height: 54px;
+  margin-top: 28px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
+  border: 1px solid rgba(255, 250, 241, .9);
+  border-radius: 999px;
+  background: rgba(255, 250, 241, .94);
+  color: #4a523f;
   cursor: pointer;
+  text-shadow: none;
+  box-shadow: 0 8px 28px rgba(10, 20, 12, .15);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+  transition: background .2s, transform .2s;
 }
-.envelope-trigger:focus-visible { outline: none; }
-.envelope-trigger:focus-visible .envelope-open-label { outline: 2px solid var(--envelope-ink); outline-offset: 6px; border-radius: 3px; }
-.envelope-scene { position: relative; display: block; width: 100%; aspect-ratio: 1.65; perspective: 1200px; isolation: isolate; }
-.envelope-back {
-  position: absolute; inset: 0; z-index: 0;
-  border: 1px solid #d5c9b3; border-radius: 5px;
-  background: linear-gradient(140deg, #d8cbb4, #e9dfcf 70%);
-  box-shadow: 0 25px 50px -18px rgba(78, 65, 39, .35), 0 3px 10px rgba(78, 65, 39, .08);
-}
-.envelope-letter {
-  position: absolute; inset: 7% 7% 5%; z-index: 1;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 14px 16px;
-  background: #fffdf7;
-  border: 1px solid #e1d7c6;
-  border-radius: 3px;
-  box-shadow: 0 4px 15px rgba(77, 64, 43, .1);
-  transition: transform .65s cubic-bezier(.2, .65, .25, 1) .35s;
-}
-.envelope-letter::before { content: ""; position: absolute; inset: 9px; border: 1px solid #e1d5bf; pointer-events: none; }
-.envelope-letter-kicker { font: 500 8px var(--sans); letter-spacing: .2em; margin-bottom: 10px; color: #947d54; }
-.envelope-letter-name { font: 400 clamp(23px, 4.6vw, 36px)/1.25 "Great Vibes", cursive; }
-.envelope-letter-and { font: italic 16px/1.3 var(--serif); color: var(--envelope-gold); }
-.envelope-letter-date { margin-top: 12px; font: 400 9px var(--sans); letter-spacing: .18em; }
-.envelope-fold { position: absolute; inset: 0; z-index: 2; border-radius: 5px; }
-.envelope-fold-left { background: linear-gradient(125deg, #eee5d5, #d9cbb2); clip-path: polygon(0 0, 54% 53%, 0 100%); }
-.envelope-fold-right { background: linear-gradient(225deg, #f5eddf, #dfd2bc); clip-path: polygon(100% 0, 46% 53%, 100% 100%); }
-.envelope-front {
-  position: absolute; inset: 0; z-index: 3; border-radius: 0 0 5px 5px;
-  background: linear-gradient(160deg, #f4ecdd, #e7dbc6);
-  clip-path: polygon(0 100%, 0 97%, 50% 45%, 100% 97%, 100% 100%);
-}
-.envelope-flap {
-  position: absolute; inset: 0; z-index: 4;
-  background: linear-gradient(180deg, #f5eedf 0%, #e4d5ba 90%);
-  clip-path: polygon(0 0, 100% 0, 50% 59%);
-  transform-origin: 50% 0;
-  transform: rotateX(0deg);
-  transition: transform .7s cubic-bezier(.25, .7, .2, 1), z-index 0s .35s;
-}
-.envelope-seal {
-  position: absolute; left: 50%; top: 56%; z-index: 5;
-  display: grid; place-items: center;
-  width: clamp(52px, 13vw, 76px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, #8d9174, #62694e 70%);
-  border: 3px solid #7e8565;
-  box-shadow: 0 5px 10px rgba(53, 58, 38, .25), inset 0 0 0 1px #a4a989, inset 0 0 0 5px #71795b;
-  color: #f7ebd1;
-  font: 400 clamp(21px, 5vw, 30px)/1 "Great Vibes", cursive;
-  transform: translate(-50%, -50%);
-  transition: opacity .25s, transform .3s;
-}
-.envelope-seal > span { display: block; font: 500 clamp(15px, 4vw, 22px)/1 var(--serif); letter-spacing: -.06em; }
-.envelope-seal::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(241, 224, 181, .35); border-radius: 50%; }
-.envelope-front-caption {
-  position: absolute; left: 14%; right: 14%; bottom: 10%; z-index: 4;
-  font: 500 8px/1.6 var(--sans); letter-spacing: .23em; color: #8b795b;
-  transition: opacity .25s;
-}
-.envelope-front-caption > span { display: block; margin-top: 6px; font-size: 9px; font-weight: 400; letter-spacing: .2em; }
-.envelope-open-label { display: inline-flex; align-items: center; gap: 24px; padding: 12px 4px; margin-top: 28px; border-bottom: 1px solid #b6a78c; font: 500 11px/1.8 var(--sans); letter-spacing: .2em; transition: opacity .3s; }
-.envelope-open-label > span { font-size: 18px; line-height: 1; }
-.envelope-hint { margin: -8px 0 0; max-width: 400px; color: #8a8173; font: 400 11px/1.9 var(--sans); transition: opacity .3s; }
+.envelope-trigger:focus-visible { outline: 2px solid #fffaf1; outline-offset: 6px; }
+.envelope-open-label { display: inline-flex; align-items: center; justify-content: center; gap: 24px; padding: 16px 32px; font: 500 11px/1.8 var(--sans); letter-spacing: .2em; }
+.envelope-open-label > span { font-size: 19px; line-height: 1; }
+.envelope-hint { margin: 17px 0 0; max-width: 360px; color: #f0eadf; font: 400 11px/1.8 var(--sans); }
 @media (hover: hover) {
-  .envelope-trigger:hover .envelope-seal { transform: translate(-50%, -50%) scale(1.06); }
-  .envelope-trigger:hover .envelope-open-label { color: #3b432f; border-color: #62694e; }
+  .envelope-trigger:hover { background: #fffaf1; transform: translateY(-2px); }
 }
-.envelope-gate.is-opening { opacity: 0; transition: opacity .45s ease 1.1s; }
-.envelope-gate.is-opening .envelope-intro { opacity: 0; transform: translateY(-14px); }
-.envelope-gate.is-opening .envelope-flap { transform: rotateX(180deg); z-index: 0; }
-.envelope-gate.is-opening .envelope-letter { transform: translateY(-45%) rotate(-2deg); }
-.envelope-gate.is-opening .envelope-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
-.envelope-gate.is-opening .envelope-front-caption,
-.envelope-gate.is-opening .envelope-open-label,
-.envelope-gate.is-opening .envelope-hint { opacity: 0; }
+.envelope-gate.is-opening { opacity: 0; pointer-events: none; transition: opacity .65s ease .05s; }
+.envelope-gate.is-opening .cover-photo { transform: scale(1.035); transition: transform .8s ease; }
+.envelope-gate.is-opening .envelope-content { opacity: 0; transform: translateY(-12px); transition: opacity .3s ease, transform .65s ease; }
 .envelope-gate.is-opening .envelope-trigger { cursor: default; }
-@media (max-width: 600px) {
-  .envelope-content { gap: 20px; padding: 32px 24px; }
-  .envelope-eyebrow { font-size: 8px; letter-spacing: .22em; margin-bottom: 14px; }
-  .envelope-names { flex-direction: column; gap: 0; font-size: 42px; }
-  .envelope-name-and { font-size: 20px; line-height: 1.3; }
-  .envelope-to { margin-top: 10px; }
-  .envelope-to strong { font-size: 18px; }
-  .envelope-letter { padding: 12px; }
-  .envelope-letter-kicker { margin-bottom: 6px; font-size: 7px; }
-  .envelope-letter-date { margin-top: 7px; font-size: 8px; }
-  .envelope-front-caption { font-size: 7px; bottom: 8%; }
-  .envelope-front-caption > span { margin-top: 3px; font-size: 8px; }
-  .envelope-open-label { margin-top: 22px; font-size: 10px; }
-  .envelope-hint { font-size: 10px; }
+@media (max-width: 760px) {
+  .cover-photo { object-position: 58% 52%; }
+  .cover-shade {
+    background: linear-gradient(180deg, rgba(18, 26, 20, .54), rgba(18, 26, 20, .13) 43%, rgba(18, 26, 20, .3) 62%, rgba(18, 26, 20, .76));
+  }
+  .envelope-content {
+    width: 100%;
+    min-height: 100%;
+    margin-left: 0;
+    padding: max(32px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+  }
+  .envelope-intro { display: contents; }
+  .envelope-eyebrow { margin-bottom: 12px; font-size: 13px; letter-spacing: .14em; }
+  .envelope-names { gap: 2px; font-size: clamp(40px, 10.6vw, 58px); }
+  .envelope-name-and { font-size: 24px; }
+  .envelope-date { margin-top: 13px; font-size: 10px; letter-spacing: .18em; }
+  .envelope-to { margin-top: auto; padding-top: 32px; font-size: 12px; }
+  .envelope-to strong { max-width: 310px; font-size: 23px; line-height: 1.4; }
+  .envelope-trigger { margin-top: 19px; }
+  .envelope-open-label { padding: 14px 29px; font-size: 10px; }
+  .envelope-hint { margin-top: 14px; font-size: 10px; }
 }
-@media (max-width: 360px) {
-  .envelope-content { padding-inline: 20px; }
-  .envelope-names { font-size: 38px; }
+@media (max-width: 360px), (max-height: 600px) {
+  .envelope-content { padding-top: 24px; padding-bottom: 22px; }
+  .envelope-eyebrow { margin-bottom: 10px; font-size: 12px; }
+  .envelope-names { font-size: 40px; }
+  .envelope-name-and { font-size: 23px; }
+  .envelope-to { margin-top: 20px; }
+  .envelope-to strong { font-size: 21px; }
+  .envelope-trigger { margin-top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .envelope-gate, .envelope-gate *, .envelope-gate *::before, .envelope-gate *::after { transition: none !important; animation: none !important; }

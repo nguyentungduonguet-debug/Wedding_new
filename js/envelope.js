@@ -1,10 +1,13 @@
-/* Open the outer envelope without changing the invitation's existing modules. */
+/* Reveal the invitation from its wedding photo cover. */
 (() => {
   const gate = document.getElementById('envelopeGate');
   const button = document.getElementById('openEnvelope');
   if (!gate || !button) return;
 
   const cfg = window.WEDDING_CONFIG || {};
+  const coverPhoto = gate.querySelector('[data-cover-photo]');
+  const coverSource = cfg.images?.cover || cfg.images?.hero;
+  if (coverPhoto && coverSource) coverPhoto.src = coverSource;
   const put = (selector, value) => gate.querySelectorAll(selector).forEach(el => { el.textContent = value; });
   put('[data-groom]', cfg.groom || 'Tùng Dương');
   put('[data-bride]', cfg.bride || 'Hoàng Hương');
@@ -63,19 +66,22 @@
     }
     if (destination) destination.scrollIntoView({ behavior: 'instant', block: 'start' });
     else window.scrollTo({ left: scrollPosition.x, top: scrollPosition.y, behavior: 'instant' });
+    document.dispatchEvent(new CustomEvent('wedding:opened'));
   }
 
   function openEnvelope() {
     if (opening || finished) return;
     opening = true;
     button.setAttribute('aria-disabled', 'true');
+    // Keep this event inside the opening gesture so music can request playback.
+    document.dispatchEvent(new CustomEvent('wedding:open'));
     gate.classList.add('is-opening');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finishTimer = window.setTimeout(finishOpening, 0);
       return;
     }
     // A fixed fallback also completes opening when CSS animations are unavailable.
-    finishTimer = window.setTimeout(finishOpening, 1650);
+    finishTimer = window.setTimeout(finishOpening, 800);
   }
 
   button.addEventListener('click', openEnvelope);
