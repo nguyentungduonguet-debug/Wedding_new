@@ -382,3 +382,48 @@ footer, footer *, .privacy-note {
     letter-spacing: -.025em;
   }
 }
+
+/* Updated requested lettering for ceremony details and wedding gifts. */
+.family-event-grid .event-card [data-bride-reception-address],
+.family-event-grid .event-card [data-reception-place],
+.family-event-grid .event-card [data-reception-address] {
+  font-style: normal;
+}
+.gifts .section-heading,
+.gifts .section-heading em,
+.gifts .section-kicker .eyebrow,
+.gifts .section-subtitle,
+.gifts .gift-card h3,
+.gifts .gift-recipient,
+.gifts .gift-qr-placeholder,
+.gifts .gift-qr-placeholder p {
+  font-style: italic;
+}
+.gifts .gift-recipient {
+  font-family: var(--font-wedding-heading);
+  font-weight: 500;
+}
+.gifts .gift-card h3 { font-family: var(--font-wedding-heading); }
+.gifts .gift-qr-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 310px;
+  max-height: 400px;
+  margin: 0 auto;
+  object-fit: contain;
+  border: 1px solid rgba(135, 129, 105, .15);
+  border-radius: 10px;
+  background: #fff;
+}
+.gifts .gift-qr-placeholder.has-qr {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(135, 129, 105, .16);
+  border-radius: 12px;
+}
+@media (max-width: 520px) {
+ .gifts .gift-qr-image { max-width: min(310px, 100%); }
+ .gifts .gift-qr-placeholder.has-qr { padding: 8px; }
+}
