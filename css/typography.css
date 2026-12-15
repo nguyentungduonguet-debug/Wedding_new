@@ -1,0 +1,155 @@
+/* Wedding typography system, inspired by fine-art invitation stationery.
+   Great Vibes: names / one-line romance accents
+   Cormorant Garamond: all ceremonial and editorial headings
+   Be Vietnam Pro: readable Vietnamese details and interactive form text
+*/
+:root {
+  --wedding-script: "Great Vibes", cursive;
+  --wedding-display: "Cormorant Garamond", Georgia, serif;
+  --wedding-reading: "Be Vietnam Pro", Arial, sans-serif;
+  --wedding-label: "Be Vietnam Pro", Arial, sans-serif;
+}
+body { font-family: var(--wedding-reading); font-weight: 400; letter-spacing: .005em; }
+.site-header, .main-nav, .header-date, footer,
+.eyebrow, .section-subtitle, .couple-label, .invitation-details-link,
+.gallery-hint, .gallery-slide-footer, .calendar-button, .map-link,
+.envelope-hint, .envelope-to, .envelope-trigger, .envelope-open-label,
+.rsvp-form, .shuttle-panel, .submit-button, .privacy-note,
+.location-choice-copy, .gift-qr-placeholder { font-family: var(--wedding-reading); }
+
+/* Large invitation headings: the emphasized phrase stays the SAME font and size. */
+.section-heading, .section-heading em,
+.light-heading, .light-heading em,
+.closing-content h2, .closing-content h2 em {
+  font-family: var(--wedding-display);
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: -.018em;
+  line-height: 1.15;
+}
+.section-heading em, .closing-content h2 em {
+  font-family: inherit; font-size: inherit; line-height: inherit;
+  font-weight: inherit; font-style: italic; letter-spacing: inherit;
+}
+.invitation .section-heading { font-size: clamp(41px, 5vw, 59px); }
+.day-content .section-heading { font-size: clamp(43px, 5.2vw, 64px); }
+.album .section-heading, .gifts .section-heading,
+.rsvp-heading .section-heading { font-size: clamp(43px, 5vw, 60px); }
+
+/* Hand-lettering is reserved for names and short romantic English text. */
+.hero h1, .hero h1 > span, .hero h1 i,
+.envelope-names, .envelope-names > span:not(.envelope-name-and),
+.invitation-couple strong, .gift-recipient, .hero-content .save-date {
+  font-family: var(--wedding-script);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.hero h1 { font-size: clamp(74px, 10vw, 128px); line-height: 1.15; }
+.hero h1 i { font-size: .48em; padding: 0; line-height: 1.02; }
+.hero-content .save-date { font-size: clamp(38px, 5vw, 60px); line-height: 1.35; }
+.envelope-names { font-size: clamp(45px, 5.3vw, 72px); line-height: 1.12; }
+.envelope-name-and { font-family: var(--wedding-display); font-size: .5em; font-style: italic; }
+.invitation-couple strong { font-size: clamp(43px, 5vw, 61px); line-height: 1.4; }
+.gift-recipient { font-size: clamp(41px, 5vw, 55px); line-height: 1.35; }
+
+/* Names of guests in a readable ceremonial style. */
+.invitation-recipient, .envelope-to strong {
+  font-family: var(--wedding-display);
+  font-size: clamp(29px, 3.4vw, 42px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: .008em;
+  line-height: 1.35;
+}
+.envelope-to strong { font-size: clamp(27px, 3vw, 36px); }
+.envelope-eyebrow, .envelope-date, .day-date, .day-lunar-date,
+.hero-date, .closing-content .closing-date, .countdown strong {
+  font-family: var(--wedding-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.envelope-date { font-size: clamp(24px, 2.6vw, 33px); font-weight: 500; }
+.hero-date { font-size: clamp(34px, 4vw, 51px); font-weight: 500; letter-spacing: .09em; }
+.day-date { font-size: clamp(40px, 5vw, 58px); font-weight: 500; }
+.day-lunar-date { font-size: clamp(18px, 2vw, 22px); }
+
+/* Ceremony names, hour numerals and photographic story use a refined serif. */
+.family-event-grid .event-card h3 {
+  font-family: var(--wedding-display);
+  font-size: clamp(25px, 2.7vw, 33px);
+  font-weight: 600;
+  letter-spacing: .055em;
+  line-height: 1.24;
+}
+.family-event-grid .event-ceremony {
+  font-family: var(--wedding-display);
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: .13em;
+  line-height: 1.3;
+}
+.family-event-grid .event-time { font-family: var(--wedding-display); font-size: clamp(35px, 3.8vw, 48px); font-weight: 500; }
+.family-event-grid .event-place { font-family: var(--wedding-reading); font-weight: 600; font-size: clamp(15px, 1.6vw, 18px); }
+.family-event-grid .event-address {
+  font-family: var(--wedding-reading);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .005em;
+  line-height: 1.85;
+}
+.story .story-copy p, .story-thanks {
+  font-family: var(--wedding-display);
+  font-size: clamp(22px, 2.1vw, 26px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .004em;
+}
+.story .story-thanks { max-width: 840px; }
+.story .story-photo span, .story .story-kicker { font-family: var(--wedding-reading); }
+.invitation-copy, .invitation .intro-copy, .section-subtitle, .reception-note,
+.countdown-note, .closing-content > p:not(.eyebrow),
+.gift-qr-placeholder p { font-family: var(--wedding-reading); letter-spacing: .005em; }
+.invitation-copy { font-size: clamp(14px, 1.35vw, 16px); line-height: 1.85; }
+.invitation .intro-copy { font-size: 14px; line-height: 1.9; }
+.reception-note { font-style: italic; font-size: 15px; }
+
+/* RSVP: do not sacrifice legibility for decorative typography. */
+.rsvp-form legend, .rsvp-form label, .rsvp-form button, .rsvp-form input,
+.rsvp-form .location-choice-copy strong, .rsvp-form .location-choice-copy small,
+.shuttle-panel p, .shuttle-panel strong, .shuttle-panel h3 {
+  font-family: var(--wedding-reading);
+}
+.rsvp-form .location-choice-copy strong { font-size: clamp(16px, 2vw, 19px); font-weight: 500; }
+.rsvp-form .location-choice-copy small { font-size: 12px; }
+.shuttle-panel .shuttle-pickup-place h3 { font-size: 16px; font-weight: 600; }
+.gift-card h3 { font-family: var(--wedding-display); font-size: clamp(25px, 2.5vw, 32px); font-weight: 600; }
+.closing-content h2 { font-size: clamp(53px, 7vw, 90px); }
+.closing-content strong { font-family: var(--wedding-script); font-size: clamp(34px, 4vw, 53px); font-style: normal; font-weight: 400; }
+
+@media (min-width: 1001px) {
+  .story .story-copy p { font: 500 23px/1.55 var(--wedding-display); }
+}
+@media (max-width: 700px) {
+  .section-heading, .section-heading em { line-height: 1.16; }
+  .invitation .section-heading, .rsvp-heading .section-heading,
+  .album .section-heading, .gifts .section-heading { font-size: clamp(37px, 9.5vw, 49px); }
+  .day-content .section-heading { font-size: clamp(40px, 9vw, 52px); }
+  .hero h1 { font-size: clamp(64px, 14vw, 92px); line-height: 1.13; }
+  .hero h1 i { font-size: .55em; }
+  .hero-content .save-date { font-size: clamp(35px, 8vw, 47px); }
+  .envelope-names { font-size: clamp(45px, 10vw, 61px); }
+  .invitation-couple strong { font-size: clamp(31px, 7.4vw, 43px); line-height: 1.34; }
+  .invitation-recipient { font-size: clamp(29px, 7.5vw, 39px); }
+  .envelope-to strong { font-size: clamp(26px, 6.8vw, 34px); }
+  .hero-date { font-size: clamp(35px, 9vw, 48px); }
+  .day-date { font-size: clamp(41px, 10vw, 55px); }
+  .family-event-grid .event-address { font-size: 13px; }
+  .story .story-copy p { font: 500 23px/1.55 var(--wedding-display); }
+  .story-thanks { font-size: 22px; }
+}
+@media (max-width: 360px) {
+  .envelope-names { font-size: 43px; }
+  .invitation-couple strong { font-size: 31px; }
+  .family-event-grid .event-card h3 { font-size: 24px; }
+}
