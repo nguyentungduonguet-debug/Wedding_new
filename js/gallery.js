@@ -1,102 +1,100 @@
 (() => {
   const cfg = window.WEDDING_CONFIG || {};
   const grid = document.getElementById("galleryGrid");
-  if (!grid) return;
-
-  const photos = cfg.images?.gallery || [];
   const lightbox = document.getElementById("lightbox");
   const fullImage = document.getElementById("lightboxImage");
-  if (!photos.length || !lightbox || !fullImage) return;
+  const photos = cfg.images?.gallery || [];
+  if (!grid || !lightbox || !fullImage || !photos.length) return;
 
-  grid.classList.add("gallery-slideshow");
-  grid.setAttribute("aria-roledescription", "trình chiếu ảnh cưới");
-
+  grid.classList.add("gallery-slideshow", "gallery-horizontal");
+  grid.setAttribute("aria-roledescription", "trình chiếu ảnh cưới tự động");
   const stage = document.createElement("button");
   stage.type = "button";
-  stage.className = "gallery-stage";
-  stage.setAttribute("aria-label", "Phóng to ảnh đang hiển thị");
+  stage.className = "gallery-stage gallery-track-stage";
+  stage.setAttribute("aria-label", "Mở lớn ảnh cưới đang trình chiếu");
 
-  const photo = document.createElement("img");
-  photo.className = "gallery-current-photo";
-  photo.alt = "Ảnh cưới 1";
-  photo.loading = "lazy";
-  stage.append(photo);
-
-  const back = document.createElement("button");
-  back.type = "button";
-  back.className = "gallery-slide-arrow gallery-slide-prev";
-  back.textContent = "‹";
-  back.setAttribute("aria-label", "Ảnh trước");
-
-  const forward = document.createElement("button");
-  forward.type = "button";
-  forward.className = "gallery-slide-arrow gallery-slide-next";
-  forward.textContent = "›";
-  forward.setAttribute("aria-label", "Ảnh tiếp theo");
-
+  const track = document.createElement("span");
+  track.className = "gallery-motion-track";
+  const current = document.createElement("img");
+  const incoming = document.createElement("img");
+  for (const img of [current, incoming]) {
+    img.className = "gallery-slide-image";
+    img.alt = "";
+    img.draggable = false;
+    track.append(img);
+  }
+  stage.append(track);
   const foot = document.createElement("div");
   foot.className = "gallery-slide-footer";
-  const indicator = document.createElement("span");
-  indicator.className = "gallery-slide-counter";
-  indicator.setAttribute("aria-live", "polite");
+  const count = document.createElement("span");
+  count.className = "gallery-slide-counter";
+  count.setAttribute("aria-live", "off");
   const caption = document.createElement("span");
   caption.textContent = "NHỮNG KHOẢNH KHẮC CỦA CHÚNG MÌNH";
-  foot.append(indicator, caption);
-  grid.append(stage, back, forward, foot);
+  foot.append(count, caption);
+  grid.append(stage, foot);
 
-  let active = 0;
-  let timer = null;
-  let visible = false;
-  let lightboxOpen = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const advanceMs = 3800;
+  let index = 0, timer, moving = false, visible = false, lightboxOpen = false, resumeFocus;
+  const preload = photos.map(src => {
+    const image = new Image();
+    image.src = src;
+    return image;
+  });
 
-  function render(index) {
-    active = (index + photos.length) % photos.length;
-    photo.classList.remove("gallery-photo-in");
-    photo.src = photos[active];
-    photo.alt = "Khoảnh khắc cưới " + (active + 1) + " trên " + photos.length;
-    indicator.textContent = (active + 1) + " / " + photos.length;
-    if (!reducedMotion.matches) {
-      void photo.offsetWidth;
-      photo.classList.add("gallery-photo-in");
-    }
+  function setCount() { count.textContent = (index + 1) + " / " + photos.length; }
+  function initialize() {
+    current.src = photos[0];
+    current.alt = "Ảnh cưới 1";
+    incoming.src = photos[1 % photos.length];
+    track.classList.remove("is-moving");
+    setCount();
   }
-
-  function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-  }
+  function stop() { clearInterval(timer); timer = undefined; }
   function play() {
     stop();
-    if (!visible || lightboxOpen || reducedMotion.matches || document.hidden) return;
-    timer = window.setInterval(() => render(active + 1), 4000);
+    if (!visible || lightboxOpen || document.hidden || photos.length < 2) return;
+    timer = setInterval(next, advanceMs);
   }
-  function change(step) {
-    render(active + step);
-    play();
+  function next() {
+    if (moving || lightboxOpen) return;
+    const nextIndex = (index + 1) % photos.length;
+    if (reducedMotion.matches) {
+      index = nextIndex;
+      current.src = photos[index];
+      current.alt = "Ảnh cưới " + (index + 1);
+      setCount();
+      return;
+    }
+    moving = true;
+    incoming.src = photos[nextIndex];
+    incoming.alt = "Ảnh cưới " + (nextIndex + 1);
+    track.classList.add("is-moving");
+    const finish = () => {
+      track.classList.remove("is-moving");
+      current.src = photos[nextIndex];
+      current.alt = "Ảnh cưới " + (nextIndex + 1);
+      index = nextIndex;
+      setCount();
+      moving = false;
+    };
+    window.setTimeout(finish, 800);
   }
-
-  back.addEventListener("click", () => change(-1));
-  forward.addEventListener("click", () => change(1));
-  stage.addEventListener("click", () => open(active));
-  grid.addEventListener("mouseenter", stop);
-  grid.addEventListener("mouseleave", play);
-  grid.addEventListener("focusin", stop);
-  grid.addEventListener("focusout", event => {
-    if (!grid.contains(event.relatedTarget)) play();
-  });
+  initialize();
+  stage.addEventListener("click", () => open(index));
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : play());
-
   const observer = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting);
     if (visible) play(); else stop();
-  }, { threshold: .25 });
+  }, { threshold: .2 });
   observer.observe(grid);
 
-  function open(index) {
-    active = (index + photos.length) % photos.length;
-    fullImage.src = photos[active];
-    fullImage.alt = "Khoảnh khắc cưới " + (active + 1);
+  function open(i) {
+    resumeFocus = document.activeElement;
+    index = (i + photos.length) % photos.length;
+    fullImage.src = photos[index];
+    fullImage.alt = "Khoảnh khắc cưới " + (index + 1);
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
@@ -109,23 +107,31 @@
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
     lightboxOpen = false;
-    stage.focus({ preventScroll: true });
+    initializeAt(index);
+    (resumeFocus || stage).focus({ preventScroll: true });
     play();
   }
+  function initializeAt(i) {
+    current.src = photos[i];
+    current.alt = "Ảnh cưới " + (i + 1);
+    incoming.src = photos[(i + 1) % photos.length];
+    track.classList.remove("is-moving");
+    moving = false;
+    setCount();
+  }
+  function openRelative(delta) {
+    index = (index + delta + photos.length) % photos.length;
+    fullImage.src = photos[index];
+    fullImage.alt = "Khoảnh khắc cưới " + (index + 1);
+  }
   document.getElementById("lightboxClose").addEventListener("click", close);
-  document.getElementById("lightboxPrev").addEventListener("click", () => open(active - 1));
-  document.getElementById("lightboxNext").addEventListener("click", () => open(active + 1));
+  document.getElementById("lightboxPrev").addEventListener("click", () => openRelative(-1));
+  document.getElementById("lightboxNext").addEventListener("click", () => openRelative(1));
   lightbox.addEventListener("click", event => { if (event.target === lightbox) close(); });
   document.addEventListener("keydown", event => {
-    if (!lightboxOpen) {
-      if (!grid.contains(document.activeElement)) return;
-      if (event.key === "ArrowLeft") { event.preventDefault(); change(-1); }
-      if (event.key === "ArrowRight") { event.preventDefault(); change(1); }
-      return;
-    }
+    if (!lightboxOpen) return;
     if (event.key === "Escape") close();
-    if (event.key === "ArrowLeft") open(active - 1);
-    if (event.key === "ArrowRight") open(active + 1);
+    if (event.key === "ArrowLeft") openRelative(-1);
+    if (event.key === "ArrowRight") openRelative(1);
   });
-  render(0);
 })();
