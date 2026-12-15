@@ -18,11 +18,19 @@
     const pickups = opts.pickupName ? [...form.querySelectorAll('input[name="' + opts.pickupName + '"]')] : [];
 
     const relevant = () => attending() && (selectedLocation() === opts.location || selectedLocation() === 'Cả hai');
+    const suppressReturn = () => opts.noReturnForBoth && selectedLocation() === 'Cả hai';
+    const returnLabel = returning.closest('label');
+    const bothReturnNote = opts.noReturnForBoth ? document.getElementById('bothReturnNote') : null;
 
     function sync() {
       const enabled = relevant();
       panel.hidden = !enabled;
       panel.querySelectorAll('input').forEach(input => { input.disabled = !enabled; });
+      // Guests attending both ceremonies return from Phu Tho, never from Hai Phong.
+      if (suppressReturn()) returning.checked = false;
+      returning.disabled = !enabled || suppressReturn();
+      if (returnLabel) returnLabel.hidden = !!suppressReturn();
+      if (bothReturnNote) bothReturnNote.hidden = !enabled || !suppressReturn();
       const needsPickup = enabled && outbound.checked && !!pickupSection;
       if (pickupSection) pickupSection.hidden = !needsPickup;
       pickups.forEach(input => { input.disabled = !needsPickup; input.required = needsPickup; });
@@ -59,7 +67,7 @@
       const enabled = relevant();
       const yesNo = (value) => value ? 'Có' : 'Không';
       data[opts.prefix + 'Outbound'] = enabled ? yesNo(outbound.checked) : '';
-      data[opts.prefix + 'Return'] = enabled ? yesNo(returning.checked) : '';
+      data[opts.prefix + 'Return'] = enabled ? yesNo(returning.checked && !suppressReturn()) : '';
       data[opts.prefix + 'Self'] = enabled ? yesNo(self.checked) : '';
       const pickup = enabled && outbound.checked
         ? (opts.pickupName ? choice(opts.pickupName) : opts.defaultPickup)
@@ -69,10 +77,10 @@
       return [
         opts.title + ' 27/12/2026',
         'Chiều đi ' + opts.departure + ': ' + data[opts.prefix + 'Outbound'],
-        'Chiều về (chưa có giờ): ' + data[opts.prefix + 'Return'],
+        suppressReturn() ? '' : 'Chiều về ' + (opts.returnRoute || '') + ' (chưa có giờ): ' + data[opts.prefix + 'Return'],
         'Tự đi: ' + data[opts.prefix + 'Self'],
         'Đón: ' + (pickup || 'Không đi chiều đi')
-      ].join(' | ');
+      ].filter(Boolean).join(' | ');
     }
     return {sync, validate, serialize};
   }
@@ -85,7 +93,9 @@
     pickupSection: 'shuttlePickupSelection',
     pickupName: 'shuttlePickup',
     title: 'XE HẢI PHÒNG',
-    departure: '07:00 HN-HP'
+    departure: '07:00 HN-HP',
+    returnRoute: 'Hải Phòng-Hà Nội',
+    noReturnForBoth: true
   });
   const groomShuttle = buildShuttle({
     prefix: 'groomShuttle',
@@ -94,7 +104,8 @@
     notice: 'groomShuttleNotice',
     defaultPickup: '115 Trần Duy Hưng, Hà Nội',
     title: 'XE PHÚ THỌ',
-    departure: '13:30 HN-PT'
+    departure: '13:30 HN-PT',
+    returnRoute: 'Phú Thọ-Hà Nội'
   });
   const shuttles = [brideShuttle, groomShuttle];
 

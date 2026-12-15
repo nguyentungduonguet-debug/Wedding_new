@@ -30,9 +30,15 @@
   count.className = "gallery-slide-counter";
   count.setAttribute("aria-live", "off");
   const caption = document.createElement("span");
-  caption.textContent = "NHỮNG KHOẢNH KHẮC CỦA CHÚNG MÌNH";
+  caption.textContent = "TÙNG DƯƠNG  ♥  HOÀNG HƯƠNG";
   foot.append(count, caption);
-  grid.append(stage, foot);
+  const progress = document.createElement("div");
+  progress.className = "gallery-timeline";
+  progress.setAttribute("aria-hidden", "true");
+  const progressBar = document.createElement("span");
+  progressBar.className = "gallery-timeline-fill";
+  progress.append(progressBar);
+  grid.append(stage, foot, progress);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const advanceMs = 3800;
@@ -43,7 +49,12 @@
     return image;
   });
 
-  function setCount() { count.textContent = (index + 1) + " / " + photos.length; }
+  function setCount() {
+    count.textContent = String(index + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+    progressBar.style.animation = "none";
+    void progressBar.offsetWidth;
+    progressBar.style.animation = visible && !lightboxOpen && !document.hidden ? "gallery-timeline-progress 3.8s linear forwards" : "none";
+  }
   function initialize() {
     current.src = photos[0];
     current.alt = "Ảnh cưới 1";
@@ -51,10 +62,14 @@
     track.classList.remove("is-moving");
     setCount();
   }
-  function stop() { clearInterval(timer); timer = undefined; }
+  function stop() { clearInterval(timer); timer = undefined; progressBar.style.animationPlayState = "paused"; }
   function play() {
     stop();
     if (!visible || lightboxOpen || document.hidden || photos.length < 2) return;
+    progressBar.style.animation = "none";
+    void progressBar.offsetWidth;
+    progressBar.style.animation = "gallery-timeline-progress 3.8s linear forwards";
+    progressBar.style.animationPlayState = "running";
     timer = setInterval(next, advanceMs);
   }
   function next() {
