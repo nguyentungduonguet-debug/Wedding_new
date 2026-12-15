@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/responsive.css?v=ba2cb993c96d">
   <link rel="stylesheet" href="css/polish.css?v=2a4dcf779938">
   <link rel="stylesheet" href="css/invitation-layout.css?v=cd2ee496b2c7">
-  <link rel="stylesheet" href="css/rsvp-options.css?v=18ca2d68100c">
+  <link rel="stylesheet" href="css/rsvp-options.css?v=d80b0873f6b9">
   <link rel="stylesheet" href="css/envelope.css?v=266a85fbbf6a">
   <noscript><style>.section-shell,.section-kicker,.story-photo,.story-copy,.event-card,.rsvp-form,.closing-content{opacity:1;transform:none}</style></noscript>
 </head>
@@ -133,6 +133,41 @@
             <label class="location-choice"><input type="radio" name="attendanceLocation" value="Cả hai"><span class="location-choice-copy"><strong>Cả hai</strong><small>16h30 &amp; 10h</small></span></label>
           </div>
         </fieldset>
+        <section class="shuttle-panel" id="shuttlePanel" aria-label="Thông tin xe đưa đón Hải Phòng" hidden>
+          <div class="shuttle-intro">
+            <p class="shuttle-heading">XE ĐƯA ĐÓN KHÁCH DỰ LỄ VU QUY</p>
+            <p>Nhà gái có xe đưa đón Quý khách từ Hà Nội đến Hải Phòng vào <strong>Chủ nhật, 27/12/2026</strong></p>
+          </div>
+          <div class="shuttle-trip"><strong>07:00 sáng</strong><span>Hà Nội → Hải Phòng</span></div>
+          <p class="shuttle-pickup-heading">ĐIỂM ĐÓN TẠI HÀ NỘI</p>
+          <div class="shuttle-pickup-places">
+            <article class="shuttle-pickup-place">
+              <div><h3>Lotte Center Hà Nội</h3><p>54 Liễu Giai, Hà Nội</p></div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Center+Hanoi+54+Lieu+Giai" target="_blank" rel="noopener noreferrer">⌖ Bản đồ</a>
+            </article>
+            <article class="shuttle-pickup-place">
+              <div><h3>38 Phan Đình Phùng</h3><p>38 Phan Đình Phùng, Hà Nội</p></div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=38+Phan+Dinh+Phung+Ha+Noi" target="_blank" rel="noopener noreferrer">⌖ Bản đồ</a>
+            </article>
+          </div>
+          <fieldset class="shuttle-options">
+            <legend>QUÝ KHÁCH CẦN XE CHIỀU NÀO?</legend>
+            <p class="shuttle-helper">Có thể chọn cả chiều đi và chiều về</p>
+            <div class="shuttle-choice-grid">
+              <label class="shuttle-choice"><input type="checkbox" name="shuttleOutbound" value="Có"><span><strong>Chiều đi</strong><small>07:00 · Hà Nội → Hải Phòng</small></span></label>
+              <label class="shuttle-choice"><input type="checkbox" name="shuttleReturn" value="Có"><span><strong>Chiều về</strong><small>Hải Phòng → Hà Nội<br>Giờ sẽ thông báo sau</small></span></label>
+            </div>
+            <label class="shuttle-choice shuttle-self"><input type="checkbox" name="shuttleSelf" value="Có"><span><strong>Tôi tự đi, không cần xe</strong></span></label>
+          </fieldset>
+          <fieldset class="shuttle-pickup-selection" id="shuttlePickupSelection" hidden>
+            <legend>QUÝ KHÁCH LÊN XE TẠI ĐÂU?</legend>
+            <div class="shuttle-choice-grid">
+              <label class="shuttle-choice"><input type="radio" name="shuttlePickup" value="Lotte Center Hà Nội"><span><strong>Lotte Center Hà Nội</strong><small>54 Liễu Giai</small></span></label>
+              <label class="shuttle-choice"><input type="radio" name="shuttlePickup" value="38 Phan Đình Phùng"><span><strong>38 Phan Đình Phùng</strong><small>Hà Nội</small></span></label>
+            </div>
+          </fieldset>
+          <p class="shuttle-notice" id="shuttleNotice" role="status" aria-live="polite">Quý khách vui lòng chọn phương án di chuyển để gia đình sắp xếp xe chu đáo</p>
+        </section>
         <button class="submit-button" type="submit">GỬI XÁC NHẬN <span>↗</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="privacy-note">Thông tin của bạn chỉ được sử dụng cho việc chuẩn bị ngày cưới</p>
@@ -185,6 +220,6 @@
   <script src="js/main.js?v=c502117f2c4a"></script>
   <script src="js/countdown.js?v=758a396ec928"></script>
   <script src="js/gallery.js?v=6a504fcf5c38"></script>
-  <script src="js/rsvp.js?v=169a1d0ea23f"></script>
+  <script src="js/rsvp.js?v=b30856f47601"></script>
 </body>
 </html>

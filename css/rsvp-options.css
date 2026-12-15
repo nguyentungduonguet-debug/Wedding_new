@@ -82,3 +82,54 @@
   .rsvp-form .location-choice,
   .rsvp-form .count-choice { transition: none; }
 }
+
+/* Conditional Hanoi - Hai Phong shuttle registration */
+.rsvp-form .shuttle-panel[hidden],
+.rsvp-form .shuttle-pickup-selection[hidden] { display: none !important; }
+.rsvp-form .shuttle-panel { margin: 8px 0 28px; padding: 24px 22px 20px; border: 1px solid #d8d3c6; border-radius: 14px; background: linear-gradient(135deg, #fcfaf3, #f1f1e7); color: var(--ink); }
+.shuttle-panel .shuttle-heading { font: 600 11px/1.65 var(--sans); letter-spacing: .16em; color: var(--olive-dark); margin: 0 0 9px; }
+.shuttle-panel .shuttle-intro > p:not(.shuttle-heading) { font: 400 15px/1.9 var(--serif); margin: 0 0 20px; }
+.shuttle-panel .shuttle-intro strong { font-weight: 600; }
+.shuttle-panel .shuttle-trip { display: flex; align-items: center; gap: 17px; padding: 14px 17px; border-radius: 9px; background: rgba(122,136,103,.11); color: #484e3e; }
+.shuttle-panel .shuttle-trip strong { min-width: 85px; font: 600 17px/1.55 var(--sans); }
+.shuttle-panel .shuttle-trip span { font: 500 16px/1.55 var(--serif); }
+.shuttle-panel .shuttle-pickup-heading { margin: 22px 0 11px; font: 600 10px/1.7 var(--sans); letter-spacing: .15em; color: #78694a; }
+.shuttle-panel .shuttle-pickup-places { display: grid; gap: 10px; }
+.shuttle-panel .shuttle-pickup-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 15px; border: 1px dashed #c5beac; border-radius: 10px; }
+.shuttle-panel .shuttle-pickup-place div { min-width: 0; }
+.shuttle-panel .shuttle-pickup-place h3 { margin: 0 0 4px; font: 500 18px/1.5 var(--serif); color: #48513e; }
+.shuttle-panel .shuttle-pickup-place p { margin: 0; font: 400 12px/1.7 var(--sans); color: #746f63; }
+.shuttle-panel .shuttle-pickup-place a { flex: 0 0 auto; border: 1px solid #aaa995; border-radius: 40px; padding: 8px 12px; white-space: nowrap; color: #56604d; font: 500 12px/1.6 var(--sans); text-decoration: none; }
+.shuttle-panel .shuttle-pickup-place a:hover { background: #e8eadf; }
+.shuttle-panel .shuttle-options { margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.shuttle-panel .shuttle-options legend, .shuttle-panel .shuttle-pickup-selection legend { margin-bottom: 9px; color: #444637; font: 600 13px/1.7 var(--sans); letter-spacing: .015em; }
+.shuttle-panel .shuttle-helper { margin: 0 0 12px; color: #777566; font: 400 12px/1.65 var(--sans); }
+.shuttle-panel .shuttle-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.shuttle-panel .shuttle-choice { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0; min-width: 0; min-height: 84px; padding: 12px 8px; text-align: center; border: 1px solid #c2c4b5; border-radius: 11px; background: rgba(255,255,255,.86); cursor: pointer; }
+.shuttle-panel .shuttle-choice input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--olive-dark); }
+.shuttle-panel .shuttle-choice span { min-width: 0; }
+.shuttle-panel .shuttle-choice strong { display: block; font: 500 15px/1.5 var(--sans); }
+.shuttle-panel .shuttle-choice small { display: block; margin-top: 2px; color: #7b7b72; font: 400 11px/1.6 var(--sans); }
+.shuttle-panel .shuttle-choice:has(input:checked) { background: #879579; border-color: #718064; color: white; }
+.shuttle-panel .shuttle-choice:has(input:checked) small { color: #f1f3eb; }
+.shuttle-panel .shuttle-choice:has(input:focus-visible) { outline: 2px solid var(--olive-dark); outline-offset: 3px; }
+.shuttle-panel .shuttle-self { min-height: 60px; margin-top: 10px; }
+.shuttle-panel .shuttle-pickup-selection { margin-top: 20px; padding: 0; border: 0; min-width: 0; }
+.shuttle-panel .shuttle-notice { margin: 18px 0 0; color: #69705e; font: 400 12px/1.7 var(--sans); text-align: center; }
+@media(max-width: 620px) {
+ .rsvp-form .shuttle-panel { padding: 20px 13px; }
+ .shuttle-panel .shuttle-trip { gap: 8px; padding: 12px; }
+ .shuttle-panel .shuttle-trip strong { font-size: 15px; min-width: 76px; }
+ .shuttle-panel .shuttle-trip span { font-size: 13px; }
+ .shuttle-panel .shuttle-pickup-place { padding: 10px 9px; gap: 6px; }
+ .shuttle-panel .shuttle-pickup-place h3 { font-size: 16px; }
+ .shuttle-panel .shuttle-pickup-place a { padding: 7px 9px; font-size: 11px; }
+ .shuttle-panel .shuttle-choice { padding: 10px 6px; }
+ .shuttle-panel .shuttle-choice input { width: 15px; height: 15px; flex-basis: 15px; }
+ .shuttle-panel .shuttle-choice strong { font-size: 13px; }
+ .shuttle-panel .shuttle-choice small { font-size: 10px; }
+}
+@media(max-width: 355px) {
+ .shuttle-panel .shuttle-choice-grid { grid-template-columns: 1fr; }
+ .shuttle-panel .shuttle-pickup-place h3 { font-size: 14px; }
+}
