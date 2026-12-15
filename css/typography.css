@@ -327,3 +327,58 @@ footer, footer *, .privacy-note {
   font-family: var(--font-wedding-heading);
   font-weight: 500;
 }
+
+/* Requested matching full-line italic headings: no mixed upright/italic words. */
+.invitation .section-heading,
+.day-content .section-heading,
+.album .section-heading,
+.rsvp-heading .section-heading,
+.closing-content h2,
+.invitation .section-heading em,
+.day-content .section-heading em,
+.album .section-heading em,
+.rsvp-heading .section-heading em,
+.closing-content h2 em {
+  font-family: var(--font-wedding-heading);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.17;
+}
+.invitation .section-heading em,
+.day-content .section-heading em,
+.album .section-heading em,
+.rsvp-heading .section-heading em,
+.closing-content h2 em {
+  letter-spacing: inherit;
+}
+
+/* Both houses: venue and full address share identical font size and italic face. */
+.family-event-grid .event-card .event-place,
+.family-event-grid .event-card .event-address {
+  font-family: var(--font-wedding-reading);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+.family-event-grid .event-card .event-address {
+  max-width: none;
+  overflow-wrap: normal;
+}
+.family-event-grid .event-card [data-bride-reception-address] {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .family-event-grid .event-card .event-place,
+  .family-event-grid .event-card .event-address {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .family-event-grid .event-card .event-place,
+  .family-event-grid .event-card .event-address {
+    font-size: 10.5px;
+    letter-spacing: -.025em;
+  }
+}
