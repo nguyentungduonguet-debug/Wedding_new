@@ -41,7 +41,7 @@
   grid.append(stage, foot, progress);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const advanceMs = 3800;
+  const advanceMs = 1500;
   let index = 0, timer, moving = false, visible = false, lightboxOpen = false, resumeFocus;
   const preload = photos.map(src => {
     const image = new Image();
@@ -53,7 +53,7 @@
     count.textContent = String(index + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
     progressBar.style.animation = "none";
     void progressBar.offsetWidth;
-    progressBar.style.animation = visible && !lightboxOpen && !document.hidden ? "gallery-timeline-progress 3.8s linear forwards" : "none";
+    progressBar.style.animation = visible && !lightboxOpen && !document.hidden ? "gallery-timeline-progress 1.5s linear forwards" : "none";
   }
   function initialize() {
     current.src = photos[0];
@@ -68,7 +68,7 @@
     if (!visible || lightboxOpen || document.hidden || photos.length < 2) return;
     progressBar.style.animation = "none";
     void progressBar.offsetWidth;
-    progressBar.style.animation = "gallery-timeline-progress 3.8s linear forwards";
+    progressBar.style.animation = "gallery-timeline-progress 1.5s linear forwards";
     progressBar.style.animationPlayState = "running";
     timer = setInterval(next, advanceMs);
   }
@@ -94,7 +94,7 @@
       setCount();
       moving = false;
     };
-    window.setTimeout(finish, 800);
+    window.setTimeout(finish, 600);
   }
   initialize();
   stage.addEventListener("click", () => open(index));

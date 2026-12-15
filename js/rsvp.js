@@ -21,6 +21,13 @@
     const suppressReturn = () => opts.noReturnForBoth && selectedLocation() === 'Cả hai';
     const returnLabel = returning.closest('label');
     const bothReturnNote = opts.noReturnForBoth ? document.getElementById('bothReturnNote') : null;
+    const groomIntro = opts.prefix === 'groomShuttle' ? panel.querySelector('.shuttle-intro p:not(.shuttle-heading)') : null;
+    const groomTime = opts.prefix === 'groomShuttle' ? panel.querySelector('.shuttle-trip strong') : null;
+    const groomRoute = opts.prefix === 'groomShuttle' ? panel.querySelector('.shuttle-trip span') : null;
+    const groomPickupTitle = opts.prefix === 'groomShuttle' ? panel.querySelector('.shuttle-pickup-heading') : null;
+    const groomPickupPlaces = opts.prefix === 'groomShuttle' ? panel.querySelector('.shuttle-pickup-places') : null;
+    const groomOutboundDetail = opts.prefix === 'groomShuttle' ? outbound.closest('label').querySelector('small') : null;
+    const groomPickupNote = opts.prefix === 'groomShuttle' ? document.getElementById('groomBothPickupNote') : null;
 
     function sync() {
       const enabled = relevant();
@@ -31,6 +38,18 @@
       returning.disabled = !enabled || suppressReturn();
       if (returnLabel) returnLabel.hidden = !!suppressReturn();
       if (bothReturnNote) bothReturnNote.hidden = !enabled || !suppressReturn();
+      if (groomIntro) {
+        const both = selectedLocation() === 'Cả hai';
+        groomIntro.innerHTML = both
+          ? 'Nhà trai có xe đưa đón Quý khách từ Hải Phòng đến Phú Thọ vào <strong>Chủ nhật, 27/12/2026</strong>'
+          : 'Nhà trai có xe đưa đón Quý khách từ Hà Nội đến Phú Thọ vào <strong>Chủ nhật, 27/12/2026</strong>';
+        groomTime.textContent = both ? '13:05 chiều' : '13:30 chiều';
+        groomRoute.textContent = both ? 'Hải Phòng → Phú Thọ' : 'Hà Nội → Phú Thọ';
+        groomOutboundDetail.textContent = both ? '13:05 · Hải Phòng → Phú Thọ' : '13:30 · Hà Nội → Phú Thọ';
+        groomPickupTitle.hidden = both;
+        groomPickupPlaces.hidden = both;
+        if (groomPickupNote) groomPickupNote.hidden = !both;
+      }
       const needsPickup = enabled && outbound.checked && !!pickupSection;
       if (pickupSection) pickupSection.hidden = !needsPickup;
       pickups.forEach(input => { input.disabled = !needsPickup; input.required = needsPickup; });
@@ -70,13 +89,13 @@
       data[opts.prefix + 'Return'] = enabled ? yesNo(returning.checked && !suppressReturn()) : '';
       data[opts.prefix + 'Self'] = enabled ? yesNo(self.checked) : '';
       const pickup = enabled && outbound.checked
-        ? (opts.pickupName ? choice(opts.pickupName) : opts.defaultPickup)
+        ? (opts.pickupName ? choice(opts.pickupName) : (opts.prefix === 'groomShuttle' && selectedLocation() === 'Cả hai' ? 'Chưa thông báo điểm đón tại Hải Phòng' : opts.defaultPickup))
         : '';
       data[opts.prefix + 'Pickup'] = pickup;
       if (!enabled) return '';
       return [
         opts.title + ' 27/12/2026',
-        'Chiều đi ' + opts.departure + ': ' + data[opts.prefix + 'Outbound'],
+        'Chiều đi ' + (opts.prefix === 'groomShuttle' && selectedLocation() === 'Cả hai' ? '13:05 Hải Phòng-Phú Thọ' : opts.departure) + ': ' + data[opts.prefix + 'Outbound'],
         suppressReturn() ? '' : 'Chiều về ' + (opts.returnRoute || '') + ' (chưa có giờ): ' + data[opts.prefix + 'Return'],
         'Tự đi: ' + data[opts.prefix + 'Self'],
         'Đón: ' + (pickup || 'Không đi chiều đi')

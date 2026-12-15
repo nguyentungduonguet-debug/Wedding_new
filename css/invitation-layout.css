@@ -366,7 +366,7 @@ footer { gap: 18px; flex-wrap: wrap; }
 }
 .gallery-horizontal .gallery-motion-track.is-moving {
   transform: translateX(-50%);
-  transition: transform .8s cubic-bezier(.4,0,.2,1);
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
 }
 .gallery-horizontal .gallery-slide-image {
   flex: 0 0 50%;
@@ -478,3 +478,6 @@ footer { gap: 18px; flex-wrap: wrap; }
   .gallery-horizontal .gallery-timeline-fill { animation: none !important; transform: scaleX(1); }
 }
 .shuttle-panel .shuttle-choice-grid:has(> .shuttle-choice[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Always honor conditional pickup notices and locations. */
+.shuttle-panel [hidden] { display: none !important; }
