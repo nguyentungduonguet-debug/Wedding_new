@@ -1,0 +1,185 @@
+/* Romantic ivory & wine palette inspired by the supplied phone screenshot.
+   All invitation wording, photos, guest identities, QR images, and RSVP logic stay intact. */
+:root {
+  --ivory: #f6f1e7;
+  --beige: #e8ded0;
+  --olive: #88464b;
+  --olive-dark: #753a41;
+  --ink: #50433e;
+  --muted: #81756e;
+  --taupe: #b79b70;
+  --line: #dccdb3;
+  --wedding-display: "Playfair Display", Georgia, serif;
+  --wedding-reading: "Cormorant Garamond", Georgia, serif;
+  --font-wedding-heading: "Playfair Display", Georgia, serif;
+  --font-wedding-reading: "Cormorant Garamond", Georgia, serif;
+  --font-wedding-body: "Be Vietnam Pro", Arial, sans-serif;
+}
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  background-image: none;
+}
+::selection { background: #e8ced0; color: #69333b; }
+.site-header { background: rgba(246,241,231,.96); border-color: #ddcdb7; }
+.site-header .brand,.site-header .header-date,.main-nav a { color: var(--olive-dark); }
+.section-heading,.section-heading em,
+.invitation .section-heading,.invitation .section-heading em,
+.album .section-heading,.album .section-heading em,
+.rsvp-heading .section-heading,.rsvp-heading .section-heading em,
+.gifts .section-heading,.gifts .section-heading em {
+  font-family: "Playfair Display",Georgia,serif;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--olive-dark);
+  letter-spacing: -.02em;
+}
+.eyebrow,.section-kicker .eyebrow { color: #99857c; }
+.section-subtitle,.invitation .intro-copy { color: #77665f; }
+.invitation-recipient,.invitation-couple strong,
+.gifts .gift-recipient { color: #88464b; }
+.invitation .invitation-copy {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(22px,2.45vw,28px);
+  color: #6c4344;
+}
+/* Screenshot: solid taupe surround and double-outlined ivory paper invitation. */
+.envelope-gate { background: #b8aca1; }
+.envelope-gate .cover-photo { opacity: 0; }
+.envelope-gate .cover-shade { background: transparent; }
+.envelope-gate .envelope-content {
+  width: min(620px,calc(100% - 62px));
+  min-height: 0;
+  margin: 30px auto;
+  padding: clamp(38px,6vw,58px) clamp(22px,4.5vw,40px);
+  background: #f5f0e4;
+  border: 1px solid #d6c5a3;
+  outline: 1px solid #d6c5a3;
+  outline-offset: 8px;
+  color: #50433e;
+  text-shadow: none;
+  box-shadow: 0 15px 35px rgba(57,43,37,.09);
+}
+.envelope-gate .envelope-eyebrow {
+  font: 500 13px/1.6 "Cormorant Garamond",Georgia,serif;
+  letter-spacing: .24em;
+  color: #82746c;
+}
+.envelope-gate .envelope-names {
+  font-family: "Great Vibes",cursive;
+  color: #84434a;
+  font-size: clamp(49px,6.5vw,76px);
+}
+.envelope-gate .envelope-names > span:not(.envelope-name-and) { color: #84434a; }
+.envelope-gate .envelope-name-and {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  color: #b79b70;
+  font-style: normal;
+}
+.envelope-gate .envelope-date {
+  color: #554945;
+  font: 500 clamp(19px,2.3vw,24px)/1.4 "Cormorant Garamond",Georgia,serif;
+  letter-spacing: .24em;
+}
+.envelope-gate .envelope-to {
+  color: #736761;
+  font: 400 19px/1.55 "Cormorant Garamond",Georgia,serif;
+}
+.envelope-gate .envelope-to strong {
+  color: #84434a;
+  font: 500 clamp(23px,3vw,29px)/1.5 "Cormorant Garamond",Georgia,serif;
+}
+.envelope-gate .envelope-trigger {
+  background: #88464b;
+  border: 1px solid #88464b;
+  border-radius: 0;
+  color: #fbf5eb;
+  box-shadow: none;
+  text-shadow: none;
+}
+.envelope-gate .envelope-trigger:hover { background: #71383e; color: #fbf5eb; }
+.envelope-gate .envelope-open-label {
+  font: 500 14px/1.7 "Playfair Display",Georgia,serif;
+  letter-spacing: .16em;
+}
+.envelope-gate .envelope-hint {
+  color: #81716c;
+  font: 400 15px/1.55 "Cormorant Garamond",Georgia,serif;
+}
+.day-image {
+  background: linear-gradient(90deg,rgba(82,44,48,.89),rgba(87,49,48,.76)),
+    url("../assets/images/hero/hero.jpg") center / cover fixed;
+}
+.wedding-day { background: #684244; }
+.day-content .section-heading,.day-content .section-heading em { color: #fff0df; }
+.day-content .event-ceremony { color: #f3d7c1; }
+.day-content .eyebrow.light { color: #f1ddd0; }
+.day-content .event-address,.day-content .event-place { color: #fff3e7; }
+.family-event-grid .event-card .event-place,
+.family-event-grid .event-card .event-address {
+  font-family: "Be Vietnam Pro",Arial,sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+.countdown-section { background: #81494e; }
+.countdown-section .countdown strong,.countdown-section .countdown span { color: #fff3e8; }
+.rsvp-form,.gift-card { background: #fffbf4; border-color: #dfccbc; }
+.rsvp-form .choice-row label { background: #fcf6ee; }
+.rsvp-form .choice-row label:has(input:checked) { background: #f1dfe0; border-color: #b18b8d; }
+.rsvp-form input,.shuttle-panel input { accent-color: #88464b; }
+.rsvp-form .submit-button,.submit-button { background: #88464b; }
+.rsvp-form .submit-button:hover,.submit-button:hover { background: #71383e; }
+.gifts .section-heading,.gifts .section-heading em {
+  font-family: "Playfair Display",Georgia,serif;
+  font-style: normal;
+  font-weight: 500;
+  color: #84434a;
+}
+.gifts .section-kicker .eyebrow {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  font-style: normal;
+  letter-spacing: .16em;
+  color: #938078;
+}
+.gifts .section-subtitle {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  font-style: normal;
+  font-size: clamp(20px,2.2vw,25px);
+  color: #70605a;
+}
+.gifts .gift-card h3 {
+  font: 500 clamp(19px,2.2vw,24px)/1.5 "Playfair Display",Georgia,serif;
+  color: #84434a;
+}
+.gifts .gift-recipient {
+  font: 400 clamp(44px,5vw,62px)/1.35 "Great Vibes",cursive;
+  color: #84434a;
+}
+.gifts .gift-qr-placeholder.has-qr { background: #fff; border-color: #dfcbbc; }
+#galleryGrid.gallery-horizontal {
+  background: linear-gradient(155deg,#fffbf4,#f0e7df);
+  border-color: #ddcbbd;
+}
+.gallery-horizontal .gallery-timeline-fill { background: #88464b; }
+footer { background: #eee3d5; color: #705b58; }
+.closing-shade {
+  background: linear-gradient(180deg,rgba(71,43,44,.26),rgba(67,38,43,.59));
+}
+@media (max-width: 760px) {
+  .envelope-gate { align-items: center; justify-content: center; }
+  .envelope-gate .envelope-content {
+    width: calc(100% - 58px);
+    min-height: 0;
+    margin: 28px auto;
+    padding: 34px 18px;
+    justify-content: center;
+  }
+  .envelope-gate .envelope-names { font-size: clamp(45px,11vw,62px); }
+  .day-image { background-attachment: scroll; }
+}
+@media (max-width: 370px) {
+  .envelope-gate .envelope-content { width: calc(100% - 48px); padding: 25px 14px; }
+  .envelope-gate .envelope-names { font-size: 44px; }
+}
