@@ -464,3 +464,116 @@ footer, footer *, .privacy-note {
 @media (max-width: 700px) {
   .story .story-thanks { font-size: 23px; line-height: 1.52; }
 }
+
+/* Vintage warm interior: parchment, faded terracotta and antique bronze.
+   Leave the red envelope/outer cover unchanged. */
+:root {
+  --ivory: #f8f0e4;
+  --beige: #e9d8c4;
+  --olive: #9b7658;
+  --olive-dark: #78523c;
+  --ink: #4e3a30;
+  --muted: #857266;
+  --taupe: #b59071;
+  --line: #ddc8b2;
+}
+body { background: var(--ivory); color: var(--ink); }
+::selection { background: #ead0af; color: #463326; }
+.site-header {
+  background: rgba(248,239,226,.95);
+  border-bottom-color: rgba(128,92,62,.14);
+  box-shadow: 0 5px 24px rgba(88,57,39,.06);
+}
+.site-header .brand, .site-header .header-date { color: var(--olive-dark); }
+.main-nav a { color: #705543; }
+.section-heading em { color: #a47759; }
+.eyebrow, .section-kicker .eyebrow { color: #956d51; }
+.invitation .intro-copy, .invitation-copy, .section-subtitle { color: #746355; }
+.welcome, .story, .album, .gifts { background-color: transparent; }
+.invitation-couple strong, .invitation-recipient { color: var(--olive-dark); }
+.invitation .invitation-copy {
+  font-family: var(--font-wedding-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 2.05vw, 25px);
+  line-height: 1.55;
+  letter-spacing: 0;
+  max-width: 730px;
+  margin-inline: auto;
+}
+.invitation-details-link { color: var(--olive-dark); border-bottom-color: #b89474; }
+.day-image {
+  background: linear-gradient(90deg, rgba(70,45,33,.9), rgba(76,49,35,.8)),
+    url("../assets/images/hero/hero.jpg") center/cover fixed;
+}
+.wedding-day { background-color: #543d30; }
+.day-content .section-heading em { color: #f2d8b9; }
+.day-content .event-ceremony { color: #f1d9bc; }
+.day-content .event-address { color: #f8ead8; }
+.day-content .eyebrow.light { color: #f2ddc2; }
+.countdown-section { background: #785542; }
+.countdown-section .countdown strong, .countdown-section .countdown span { color: #fff0dc; }
+.countdown-section .eyebrow, .countdown-note { color: #eed6bb; }
+.rsvp-form {
+  background: #fff9f0;
+  border-color: #ddcab6;
+  box-shadow: 0 18px 48px rgba(96,67,47,.075);
+}
+.rsvp-form .choice-row label { background: #fffaf2; border-color: #dfccba; }
+.rsvp-form .choice-row label:has(input:checked) {
+  background: #f0dfc9; border-color: #b18a69;
+}
+.rsvp-form .submit-button, .submit-button { background: #916d52; }
+.rsvp-form .submit-button:hover, .submit-button:hover { background: #78513b; }
+.rsvp-form .shuttle-panel { background: linear-gradient(135deg,#fff9ef,#f1e5d5); border-color: #dbc5ad; }
+.shuttle-panel .shuttle-trip { background: rgba(173,131,91,.13); color: #654832; }
+.shuttle-panel .shuttle-pickup-place { border-color: #c7ac8b; }
+.shuttle-panel .shuttle-choice { border-color: #ccb69f; }
+.shuttle-panel .shuttle-choice:has(input:checked) { background: #98785d; border-color: #8e6b4c; }
+.shuttle-panel .shuttle-choice input { accent-color: #8d6347; }
+.shuttle-panel .shuttle-both-note { background: #f0e0cc; color: #76553a; border-left-color: #a57e5c; }
+.gift-card { background: rgba(255,250,242,.95); border-color: #dfcbb7; }
+.gift-qr-placeholder.has-qr { background: #fffaf4; border-color: #e1cdb7; }
+#galleryGrid.gallery-horizontal {
+  background: linear-gradient(155deg,#fffaf2,#f1e5d4);
+  border-color: #dfc8b0;
+  box-shadow: 0 20px 70px rgba(98,65,43,.13),0 2px 8px rgba(75,49,30,.05);
+}
+.gallery-horizontal .gallery-timeline { background: #decbb5; }
+.gallery-horizontal .gallery-timeline-fill { background: #9d7555; }
+.gallery-horizontal .gallery-slide-footer { color: #82644b; }
+.gallery-horizontal .gallery-slide-counter { color: #76533d; }
+footer { background: #eee0cd; color: #7b614f; }
+.closing-shade {
+  background: linear-gradient(180deg,rgba(66,43,30,.3),rgba(62,37,28,.6));
+}
+/* Uniform typography within the pictured venue block; directions stay smaller. */
+.family-event-grid .event-card .event-place,
+.family-event-grid .event-card .event-address {
+  font-family: var(--font-wedding-body);
+  font-size: 14px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -.012em;
+  line-height: 1.75;
+  text-align: center;
+  color: #fff5e8;
+}
+.family-event-grid .event-card .event-address {
+  margin-top: 7px;
+}
+.family-event-grid .event-card .map-link {
+  font-family: var(--font-wedding-body);
+  font-size: 9px;
+  font-weight: 500;
+  color: #f7e4ca;
+}
+@media (max-width: 700px) {
+  .invitation .invitation-copy { font-size: clamp(19px,5vw,23px); }
+  .family-event-grid .event-card .event-place,
+  .family-event-grid .event-card .event-address { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  .family-event-grid .event-card .event-place,
+  .family-event-grid .event-card .event-address { font-size: 10.5px; }
+}
