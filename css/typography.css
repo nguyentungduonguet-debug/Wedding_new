@@ -427,3 +427,40 @@ footer, footer *, .privacy-note {
  .gifts .gift-qr-image { max-width: min(310px, 100%); }
  .gifts .gift-qr-placeholder.has-qr { padding: 8px; }
 }
+
+/* Make the groom's invitation name appear on two lines, like the bride's name. */
+.invitation-couple > div:first-child strong[data-groom] {
+  max-width: 4.5ch;
+  margin-inline: auto;
+  white-space: normal;
+  overflow-wrap: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* The bride's venue heading should be upright, matching other venue labels. */
+.family-event-grid .event-card [data-bride-reception-place] {
+  font-style: normal;
+}
+
+/* Match the thank-you paragraph's typeface to the central love-story paragraph. */
+.story .story-thanks,
+.story .story-thanks * {
+  font-family: var(--font-wedding-heading);
+  font-weight: 500;
+  font-style: normal;
+  font-size: clamp(23px, 2vw, 27px);
+  line-height: 1.52;
+  letter-spacing: -.005em;
+}
+
+/* Exchange gift-card positions as a complete unit, keeping QR and account owner together. */
+.gifts .gift-grid > .gift-card:first-child { order: 2; }
+.gifts .gift-grid > .gift-card:nth-child(2) { order: 1; }
+
+@media (min-width: 1001px) {
+  .story .story-thanks { font-size: 24px; }
+}
+@media (max-width: 700px) {
+  .story .story-thanks { font-size: 23px; line-height: 1.52; }
+}
