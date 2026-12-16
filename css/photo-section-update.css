@@ -13,3 +13,124 @@
   background-position: center 33%;
 }
 .closing .closing-photo { background-position: center 38%; }
+
+/* Photo framing: keep source colors untouched, fit portraits closely to their frames. */
+.hero .hero-image,
+.story .story-photo-one,
+.story .story-photo-two,
+.closing .closing-photo {
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: none !important;
+}
+.hero .hero-image {
+  background-position: center 34%;
+  transform: none !important;
+}
+.hero .hero-overlay {
+  background: transparent !important;
+}
+.hero .hero-content,
+.hero .hero-side-note {
+  text-shadow: 0 2px 12px rgba(26, 20, 19, .65);
+}
+.story .story-photo-one,
+.story .story-photo-two {
+  height: 490px;
+  background-position: center 33%;
+}
+.story .story-photo-two {
+  height: 490px;
+}
+.story .story-photo span { text-shadow: 0 2px 8px rgba(30,20,16,.75); }
+.closing .closing-photo {
+  background-position: center 38%;
+  transform: none !important;
+}
+.closing .closing-shade { background: transparent !important; }
+.closing .closing-content {
+  text-shadow: 0 2px 13px rgba(25,17,18,.78);
+}
+/* The album frame follows the portraits' aspect ratio instead of a wide landscape box. */
+#galleryGrid.gallery-horizontal {
+  width: min(590px, 100%);
+  max-width: 100%;
+}
+.gallery-horizontal .gallery-track-stage {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 0.72;
+  overflow: hidden;
+}
+.gallery-horizontal .gallery-slide-image {
+  display: block;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: none !important;
+  background: #f6f1e7;
+}
+/* The one landscape photograph stays complete rather than cropping the people. */
+.gallery-horizontal .gallery-slide-image[src*="duong-huong-21.jpg"] {
+  object-fit: contain;
+}
+/* Same ivory paper background as the 'Trân trọng kính mời' section. */
+.wedding-day {
+  background: #f6f1e7 !important;
+  color: #50433e;
+}
+.wedding-day .day-image { display: none !important; }
+.wedding-day .day-content::before {
+  display: none !important;
+  background: none !important;
+}
+.day-content .eyebrow.light,
+.day-content .day-lunar-date,
+.day-content .day-date,
+.day-content .event-ceremony,
+.day-content .event-time,
+.day-content .event-place,
+.day-content .event-address,
+.day-content .event-card h3,
+.day-content .reception-note {
+  color: #50433e !important;
+}
+.day-content .eyebrow.light { color: #81756e !important; }
+.day-content .section-heading,
+.day-content .section-heading em {
+  color: #753a41 !important;
+}
+.day-content .day-date { color: #88464b !important; }
+.day-content .family-event-grid {
+  border-top-color: #dccdb3;
+  border-bottom-color: #dccdb3;
+}
+.day-content .family-event-grid .event-card + .event-card {
+  border-left-color: #dccdb3;
+  border-top-color: #dccdb3;
+}
+.day-content .map-link {
+  color: #753a41 !important;
+  border-bottom-color: #b79b70;
+}
+.day-content .calendar-button {
+  background: #88464b;
+  border-color: #88464b;
+  color: #fffaf2;
+}
+.day-content .calendar-button:hover {
+  background: #753a41;
+  color: #fffaf2;
+}
+@media (max-width: 700px) {
+  .story .story-photo-one,
+  .story .story-photo-two {
+    height: clamp(230px, 62vw, 350px);
+    background-size: cover;
+  }
+  .day-content .family-event-grid .event-card + .event-card {
+    border-left: 0;
+    border-top: 1px solid #dccdb3;
+  }
+}

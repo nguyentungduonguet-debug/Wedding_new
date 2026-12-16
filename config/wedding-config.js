@@ -23,7 +23,7 @@ window.WEDDING_CONFIG = {
     mapUrl: "https://www.google.com/maps/place/C%E1%BB%ADa+h%C3%A0ng+T%E1%BA%A1p+h%C3%B3a+S%C6%A1n+H%C6%B0%E1%BB%9Dng/@21.0551234,106.4948538,1014m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31357fa16063cee7:0x246ff69da1040ab!8m2!3d21.0551184!4d106.4974287!16s%2Fg%2F11swhkvt75!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
   },
   images: {
-    cover: "assets/images/duong-huong-2026/duong-huong-6.jpg",
+    cover: "assets/images/duong-huong-2026/duong-huong-1.jpg",
     hero: "assets/images/duong-huong-2026/duong-huong-31.jpg",
     storyOne: "assets/images/duong-huong-2026/duong-huong-23.jpg",
     storyTwo: "assets/images/duong-huong-2026/duong-huong-24.jpg",
