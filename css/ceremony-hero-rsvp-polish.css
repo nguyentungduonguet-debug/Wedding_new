@@ -1,0 +1,184 @@
+
+/* Final visual harmonization: ceremony lettering, photo-safe hero text and RSVP. */
+.wedding-day .day-content .section-heading,
+.wedding-day .day-content .section-heading em {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(34px, 5.2vw, 58px);
+  font-style: normal !important;
+  font-weight: 500 !important;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  color: #753a41 !important;
+}
+.wedding-day .day-content .eyebrow,
+.wedding-day .day-content .day-lunar-date,
+.wedding-day .day-content .reception-note {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  color: #81756e !important;
+}
+.wedding-day .day-content .day-date,
+.wedding-day .day-content .event-time,
+.wedding-day .day-content .event-ceremony,
+.wedding-day .day-content .event-card h3 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 500;
+  color: #753a41 !important;
+}
+.wedding-day .day-content .event-place,
+.wedding-day .day-content .event-address {
+  font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 500;
+  color: #50433e !important;
+}
+.wedding-day .day-content .map-link,
+.wedding-day .day-content .calendar-button {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+/* Keep couple's faces unobstructed: a small announcement above, the names/date below. */
+.hero .hero-content {
+  position: absolute;
+  inset: 0;
+  width: min(100%,760px);
+  height: 100%;
+  padding: 0 !important;
+  margin: auto;
+  pointer-events: none;
+  display: block;
+  z-index: 2;
+}
+.hero .hero-content .save-date {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: min(96%,650px);
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(25px, 4vw, 46px);
+  line-height: 1.3;
+  text-align: center;
+  color: #fff6ed;
+  text-shadow: 0 2px 9px rgba(34,22,22,.65);
+}
+.hero .hero-content h1 {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(5px,1.5vw,14px);
+  align-items: baseline;
+  width: min(100%,730px);
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(30px,5.25vw,63px);
+  line-height: 1.25;
+  color: #fff7ee;
+  text-shadow: 0 2px 12px rgba(26,16,18,.8);
+}
+.hero .hero-content h1 > span { display: inline-block; white-space: nowrap; }
+.hero .hero-content h1 i { display: inline-block; font-size: .58em; }
+.hero .hero-content .hero-date {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  margin: 0;
+  padding: 0 8px;
+  text-align: center;
+  font-family: "Cormorant Garamond",Georgia,serif;
+  font-size: clamp(18px,2.8vw,29px);
+  font-weight: 500;
+  color: #fff6ed;
+  text-shadow: 0 2px 9px rgba(34,22,22,.76);
+}
+.hero .hero-side-note { display: none; }
+/* Groom's gift recipient stays on one centered line at every viewport. */
+.gifts .gift-card .gift-recipient[data-groom] {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: clamp(38px,5vw,62px);
+  text-align: center;
+  line-height: 1.4;
+}
+/* Responsive RSVP: a stable card width, comfortable tap targets and legible fields. */
+.rsvp {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);
+  gap: clamp(24px,4vw,65px);
+  align-items: start;
+}
+.rsvp-heading { min-width: 0; }
+.rsvp-form {
+  min-width: 0;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: clamp(18px,3vw,36px);
+  border-radius: 12px;
+}
+.rsvp-form .form-row input:not([type=radio]),
+.rsvp-form .form-row select,
+.rsvp-form .form-row textarea {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 13px;
+}
+.rsvp-form .choice-row label,
+.rsvp-form .location-choice,
+.rsvp-form .shuttle-choice,
+.rsvp-form .submit-button {
+  min-height: 44px;
+}
+.rsvp-form .submit-button { padding: 15px clamp(12px,2vw,20px); }
+.rsvp-form .choice-row label,
+.rsvp-form .location-choice-copy { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .rsvp { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .rsvp-heading { position: relative; top: auto; text-align: center; }
+  .rsvp-form { max-width: 680px; }
+}
+@media (max-width: 760px) {
+  .hero .hero-content .save-date { top: 3%; font-size: clamp(23px,6.4vw,38px); }
+  .hero .hero-content h1 {
+    bottom: 11%;
+    font-size: clamp(25px,7.1vw,52px);
+    gap: clamp(3px,1.2vw,8px);
+  }
+  .hero .hero-content .hero-date { bottom: 4%; font-size: clamp(18px,5vw,24px); }
+  .gifts .gift-card .gift-recipient[data-groom] { font-size: clamp(38px,10vw,54px); }
+  .rsvp { padding-inline: clamp(15px,5vw,28px); }
+  .rsvp-form { padding: clamp(17px,4vw,25px); }
+}
+@media (max-width: 365px) {
+  .hero .hero-content .save-date { font-size: 22px; }
+  .hero .hero-content h1 { font-size: 25px; gap: 2px; }
+  .hero .hero-content h1 i { font-size: .52em; }
+  .gifts .gift-card .gift-recipient[data-groom] { font-size: 38px; }
+}
+
+/* Light invitation-paper sections should not retain shadows from the former dark photo background. */
+.wedding-day .day-content .section-heading,
+.wedding-day .day-content .day-date,
+.wedding-day .day-content .day-lunar-date,
+.wedding-day .day-content .event-card,
+.wedding-day .day-content .calendar-button,
+.wedding-day .day-content .eyebrow { text-shadow: none !important; }
+/* Give the two desktop RSVP columns breathing room while preserving mobile stacking. */
+.rsvp.section-shell { max-width: 1100px; width: 100%; }
+.rsvp .rsvp-form .form-row input:not([type=radio]),
+.rsvp .rsvp-form .form-row select,
+.rsvp .rsvp-form .form-row textarea { font-size: 16px !important; }
+@media (max-width: 860px) {
+  .rsvp.section-shell { max-width: 760px; }
+}
