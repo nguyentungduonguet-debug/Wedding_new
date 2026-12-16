@@ -51,7 +51,7 @@
   }
 
   const hero = $(".hero-image"), story1 = $(".story-photo-one"), story2 = $(".story-photo-two"), closing = $(".closing-photo"), day = $(".day-image");
-  [[hero,cfg.images?.hero],[story1,cfg.images?.storyOne],[story2,cfg.images?.storyTwo],[closing,cfg.images?.closing],[day,cfg.images?.hero]].forEach(([el,src]) => {
+  [[hero,cfg.images?.hero],[story1,cfg.images?.storyOne],[story2,cfg.images?.storyTwo],[closing,cfg.images?.closing]].forEach(([el,src]) => {
     if (!el || !src) return;
     const img = new Image();
     img.onload = () => el.style.backgroundImage = "url('" + src.replace(/'/g,"%27") + "')";

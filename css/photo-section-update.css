@@ -1,0 +1,15 @@
+/* Use the specified wedding photographs while leaving event details on a solid backdrop. */
+.wedding-day {
+  background-color: #684244;
+  background-image: none;
+}
+.wedding-day .day-image {
+  display: none !important;
+  background: none !important;
+}
+.hero .hero-image { background-position: center 34%; }
+.story .story-photo-one,
+.story .story-photo-two {
+  background-position: center 33%;
+}
+.closing .closing-photo { background-position: center 38%; }
