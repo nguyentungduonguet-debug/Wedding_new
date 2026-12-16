@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/photo-section-update.css?v=ea6f468256be">
   <link rel="stylesheet" href="css/unified-responsive.css?v=b03e4d620e4d">
   <link rel="stylesheet" href="css/ceremony-hero-rsvp-polish.css?v=e4cdf77db749">
+  <link rel="stylesheet" href="css/music-photo-fixes.css?v=93da402cd5a3">
 </head>
 <body>
   <!-- The photo cover opens the invitation after the guest's gesture. -->
@@ -246,12 +247,15 @@
   </main>
   <footer><span>GỬI BẠN CÙNG YÊU THƯƠNG</span><a href="#home">VỀ ĐẦU TRANG ↑</a><span data-couple>TÙNG DƯƠNG &amp; HOÀNG HƯƠNG</span></footer>
 
+  <audio id="weddingMusic" src="assets/audio/vay-cuoi-erik-kai-dinh.mp3" preload="none" loop></audio>
+  <button type="button" id="weddingMusicToggle" class="wedding-music-toggle" aria-label="Bật nhạc Váy Cưới" aria-pressed="false" title="Bật nhạc Váy Cưới" hidden><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Bật nhạc</span></button>
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới"><button id="lightboxClose" aria-label="Đóng">×</button><button id="lightboxPrev" aria-label="Ảnh trước">‹</button><img id="lightboxImage" alt="Ảnh cưới"><button id="lightboxNext" aria-label="Ảnh tiếp">›</button></div>
-  <script src="config/wedding-config.js?v=ec5ac0c63f12"></script>
+  <script src="config/wedding-config.js?v=f40e859b834f"></script>
   <script src="js/envelope.js?v=d10fbb3fcac1"></script>
   <script src="js/main.js?v=4af7cb77c09a"></script>
   <script src="js/countdown.js?v=758a396ec928"></script>
   <script src="js/gallery.js?v=70d6578f3408"></script>
   <script src="js/rsvp.js?v=a8ec3d0ff400"></script>
+  <script src="js/music.js?v=b1565a2d9f63"></script>
 </body>
 </html>

@@ -43,7 +43,12 @@ window.WEDDING_CONFIG = {
       "assets/images/duong-huong-2026/duong-huong-39.jpg",
       "assets/images/duong-huong-2026/duong-huong-33.jpg",
       "assets/images/duong-huong-2026/duong-huong-21.jpg",
-      "assets/images/duong-huong-2026/duong-huong-26.jpg"
+      "assets/images/duong-huong-2026/duong-huong-26.jpg",
+      "assets/images/duong-huong-2026/duong-huong-9.jpg",
+      "assets/images/duong-huong-2026/duong-huong-31.jpg",
+      "assets/images/duong-huong-2026/duong-huong-6.jpg",
+      "assets/images/duong-huong-2026/duong-huong-36.jpg",
+      "assets/images/duong-huong-2026/duong-huong-5.jpg"
     ]
   },
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbysQrFzYleNkiQCaXFEJWDNh3YIrSA482u7PyZhDFpZPGhhHUsEje1XknOCBAGBi0kN/exec"
