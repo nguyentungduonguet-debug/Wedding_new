@@ -1,0 +1,116 @@
+/* Photobook cover supplied by the couple. Preserve the complete poster artwork. */
+.envelope-gate.photo-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 100svh;
+  padding: 12px 12px max(12px,env(safe-area-inset-bottom));
+  background: #eee9e0;
+  color: #54453f;
+}
+.envelope-gate.photo-cover[hidden] { display: none; }
+.envelope-gate.photo-cover .cover-photo {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%,520px);
+  max-height: calc(100svh - 157px);
+  flex: 0 1 auto;
+  margin: 0 auto;
+  opacity: 1;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 8px 27px rgba(58,43,36,.08);
+  pointer-events: none;
+}
+.envelope-gate.photo-cover .cover-shade { display: none; }
+.envelope-gate.photo-cover .envelope-content {
+  display: flex;
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  min-height: 0;
+  width: min(520px,100%);
+  margin: 0 auto;
+  padding: 9px 16px 12px;
+  background: #fffaf2;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: 0 8px 27px rgba(58,43,36,.08);
+  color: #54453f;
+  text-align: center;
+  text-shadow: none;
+  align-items: center;
+  justify-content: center;
+}
+.envelope-gate.photo-cover .envelope-intro { display: block; width: 100%; }
+.envelope-gate.photo-cover .envelope-eyebrow,
+.envelope-gate.photo-cover .envelope-names,
+.envelope-gate.photo-cover .envelope-hint { display: none; }
+.envelope-gate.photo-cover .envelope-date {
+  display: block;
+  margin: 0;
+  color: #8a725b;
+  font: 500 13px/1.4 "Cormorant Garamond",Georgia,serif;
+  letter-spacing: .15em;
+}
+.envelope-gate.photo-cover .envelope-to {
+  margin: 2px 0 0;
+  padding: 0;
+  color: #6d6055;
+  font: 400 13px/1.45 "Be Vietnam Pro",Arial,sans-serif;
+}
+.envelope-gate.photo-cover .envelope-to strong {
+  display: inline;
+  font: inherit;
+  font-weight: 600;
+  color: #84434a;
+  overflow-wrap: anywhere;
+}
+.envelope-gate.photo-cover .envelope-trigger {
+  margin-top: 8px;
+  min-height: 36px;
+  border-radius: 3px;
+  padding: 0;
+  background: #88464b;
+  border: 1px solid #88464b;
+  color: #fff8f0;
+  box-shadow: none;
+}
+.envelope-gate.photo-cover .envelope-open-label {
+  display: inline-flex;
+  gap: 12px;
+  padding: 8px 28px;
+  font: 500 11px/1.55 "Be Vietnam Pro",Arial,sans-serif;
+  letter-spacing: .14em;
+}
+.envelope-gate.photo-cover .envelope-trigger:hover { background: #753a41; color: white; }
+@media (max-width: 760px) {
+  .envelope-gate.photo-cover {
+    min-height: 100svh;
+    padding: 8px 8px max(8px,env(safe-area-inset-bottom));
+  }
+  .envelope-gate.photo-cover .cover-photo {
+    max-width: 100%;
+    max-height: calc(100svh - 147px);
+  }
+  .envelope-gate.photo-cover .envelope-content {
+    width: min(520px,100%);
+    min-height: 0;
+    padding: 9px 8px 12px;
+    margin: 0 auto;
+  }
+}
+@media (max-height: 580px) {
+  .envelope-gate.photo-cover { justify-content: flex-start; }
+  .envelope-gate.photo-cover .cover-photo { max-height: calc(100svh - 132px); }
+  .envelope-gate.photo-cover .envelope-content { padding: 5px 8px 7px; }
+  .envelope-gate.photo-cover .envelope-to { font-size: 11px; }
+}
