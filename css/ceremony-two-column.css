@@ -202,3 +202,17 @@
   overflow-wrap: anywhere !important;
   hyphens: auto;
 }
+
+/* Fix iPhone overflow: an older typography rule forced the bride address onto one line. */
+@media (max-width: 600px) {
+  .wedding-day .family-event-grid .event-card [data-bride-reception-address] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal;
+    text-align: center;
+  }
+}
